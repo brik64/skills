@@ -1,6 +1,7 @@
 ---
 name: brik64-code
-description: BRIK64 discipline skill for software and computer-science workflows, covering the 5 VALIDATED computer-science data-structure logics on brik64-logic main af2a36be and PLANNED catalog boundaries. Use for code, algorithms, or data-structure logic tasks with BRIK64.
+version: 0.1.2
+description: BRIK64 discipline skill for software and computer-science workflows, covering the 5 VALIDATED computer-science data-structure logics on brik64-logic main af2a36be and PLANNED catalog boundaries. Use for code, algorithms, or data-structure logic tasks with BRIK64 CLI v0.1.2.
 ---
 
 # BRIK64 Code Discipline Skill
@@ -37,16 +38,12 @@ brik64 logic pull computer-science/data-structures/arrays/array_simple --dest ./
 brik64 logic verify ./logics/array_simple.pcd --id computer-science/data-structures/arrays/array_simple --ref <recorded-ref> --json
 ```
 
-3. **Run `brik64 check` only when an origin or configured local engine adapter is present:**
+3. **Run hosted `brik64 check`:** From `brik64 version --json`, if `key_configured` is false, stop and tell the user to set `BRIK64_CHECK_KEY`. Never invent a `PASS`.
 
 ```bash
-# HTTP check-service-v0.1 origin
-brik64 check ./logics/array_simple.pcd --endpoint http://127.0.0.1:8787 --json
-
-# Or configured local engine adapter
-brik64 check ./logics/array_simple.pcd --engine /path/to/engine-adapter --json
+brik64 check ./logics/array_simple.pcd --json
 ```
 
-If neither is configured, stop and report `check not run` — never invent a `PASS`.
+Report the exact exit code and verdict (`0` PASS, `1` REJECT, `2` usage/input/missing or rejected key, `3` INCONCLUSIVE, `4` internal, `5` transport/network error).
 
-4. **When a needed CS logic is `PLANNED` or absent:** State explicitly that the catalog slot is **PLANNED** (or **DESCONOCIDO** if absent). If authoring a custom local `.pcd` circuit, follow the v0.1 public syntax and five-monomer boundary in `brik64`, keep all bounds and fail-closed branches explicit, and keep the claim boundary clear (`Checked against rules R1-R9 (v0.1). This is not a proof of correctness.`).
+4. **When a needed CS logic is `PLANNED` or absent:** State explicitly that the catalog slot is **PLANNED** (or **DESCONOCIDO** if absent). If authoring a custom local `.pcd` circuit, follow the BRIK64 CLI v0.1.2 public syntax and five-monomer boundary in `brik64`, keep all bounds and fail-closed branches explicit, and keep the claim boundary clear (`Checked against rules R1-R9 (v0.1). This is not a proof of correctness.`).

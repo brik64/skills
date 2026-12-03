@@ -1,6 +1,7 @@
 ---
 name: brik64-finance
-description: BRIK64 discipline skill for finance, accounting, foreign exchange, interest, taxation, and wallet-accounting workflows, documenting that brik64-logic main af2a36be has 29 PLANNED finance slots and 0 implemented .pcd files as of 2026-11-29. Use for finance domain inquiries with BRIK64.
+version: 0.1.2
+description: BRIK64 discipline skill for finance, accounting, foreign exchange, interest, taxation, and wallet-accounting workflows, documenting that brik64-logic main af2a36be has 29 PLANNED finance slots and 0 implemented .pcd files as of 2026-11-29. Use for finance domain inquiries with BRIK64 CLI v0.1.2.
 ---
 
 # BRIK64 Finance Discipline Skill
@@ -35,6 +36,6 @@ brik64 logic show finance/accounting-and-ledgers/double-entry-and-valuation/jour
 
 3. **If a local `.pcd` circuit is needed today:** Author it manually following `brik64`:
    - Use bounded integer/minor-unit (e.g., cents) representations with explicit range and fail-closed guards (zero, negative, or overflow bounds return an explicit reject value).
-   - Restrict direct monomer calls to the five documented v0.1 numeric calls (`MC_00.ADD8` … `MC_04.MOD8`); mark any other monomer identifier **DESCONOCIDO**.
-   - Run `brik64 check` only if an HTTP check origin or configured local engine adapter is available; otherwise stop and report `check not run`.
+   - Restrict direct monomer calls to the five documented BRIK64 CLI v0.1.2 numeric calls (`MC_00.ADD8` … `MC_04.MOD8`); mark any other monomer identifier **DESCONOCIDO**.
+   - Run `brik64 version --json`. If `key_configured` is false, stop and tell the user to set `BRIK64_CHECK_KEY`. Then run `brik64 check <file.pcd> --json` and report the exact exit code and verdict. Never invent a `PASS`.
    - Keep the claim boundary explicit: `Checked against rules R1-R9 (v0.1). This is not a proof of correctness.`

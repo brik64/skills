@@ -1,6 +1,7 @@
 ---
 name: brik64-science
-description: BRIK64 discipline skill for scientific and laboratory workflows and the open reproducible-research methodology (SHA-256 frozen inputs, pinned logic import/verify, optional configured check, peer-review package layout, and the 4 DRAFT science/laboratory logics on brik64-logic main af2a36be). Use for scientific studies, laboratory calculations, or auditable research packages with BRIK64.
+version: 0.1.2
+description: BRIK64 discipline skill for scientific and laboratory workflows and the open reproducible-research methodology (SHA-256 frozen inputs, pinned logic import/verify, hosted brik64 check with BRIK64_CHECK_KEY, peer-review package layout, and the 4 DRAFT science/laboratory logics on brik64-logic main af2a36be). Use for scientific studies, laboratory calculations, or research packages with BRIK64 CLI v0.1.2.
 ---
 
 # BRIK64 Science Discipline Skill
@@ -20,7 +21,7 @@ Read and follow `brik64` for install, docs, PCD, monomers, composition, CLI vali
 
 ## Reproducible-research methodology
 
-This workflow aligns with [brik64/silent-errors-ai-science](https://github.com/brik64/silent-errors-ai-science) and its open draft methodology PR [#6](https://github.com/brik64/silent-errors-ai-science/pull/6) (**draft PR, not merged** as of 2026-11-29).
+This workflow aligns with [brik64/silent-errors-ai-science](https://github.com/brik64/silent-errors-ai-science#readme) and its open draft methodology PR [#6](https://github.com/brik64/silent-errors-ai-science/pull/6) (**draft PR, not merged** as of 2026-11-29).
 
 ### Peer-review package layout
 
@@ -28,7 +29,7 @@ This workflow aligns with [brik64/silent-errors-ai-science](https://github.com/b
 study-package/
 ├── data/      # Frozen inputs + SHA-256 manifest
 ├── logics/    # SHA-256 verified .pcd files + pinned ref/source record
-├── logs/      # Machine-readable CLI outputs (version, import, verify, check or check-not-run)
+├── logs/      # Machine-readable CLI outputs (version, import, verify, check)
 └── reports/   # Methods, observed results, claim boundaries, and DESCONOCIDO items
 ```
 
@@ -49,7 +50,7 @@ Always pin either `--source <dir>` (local checkout of `brik64-logic`) or an expl
 ```bash
 mkdir -p logics logs
 
-# Record CLI and engine metadata
+# Record CLI metadata (engine.kind, origin, key_configured)
 brik64 version --json > logs/version.json
 
 # Import a verified DRAFT .pcd logic into logics/
@@ -65,27 +66,17 @@ brik64 logic verify ./logics/tare_net.pcd \
   --json > logs/verify_tare_net.json
 ```
 
-### Step 3: Run `brik64 check` only when configured
+### Step 3: Run hosted `brik64 check`
 
-`brik64 check` has no default origin. Run it only when an HTTP `--endpoint <url>` or a configured local engine adapter (`--engine <path>`) is available:
+Read `logs/version.json`. If `key_configured` is false, stop and tell the user to set `BRIK64_CHECK_KEY`. Do not invent a `PASS`.
 
-```bash
-# HTTP check-service-v0.1 origin
-brik64 check ./logics/tare_net.pcd \
-  --endpoint http://127.0.0.1:8787 \
-  --json > logs/check_tare_net.json
-
-# Configured local engine adapter
-brik64 check ./logics/tare_net.pcd \
-  --engine /path/to/engine-adapter \
-  --json > logs/check_tare_net.json
-```
-
-If neither is configured, **do not invent a `PASS`**. Record an explicit not-run file:
+Default origin is `https://check.brik64.tech`. `--endpoint` overrides it for dev only.
 
 ```bash
-printf 'check not run: no HTTP check origin or local engine adapter configured\n' > logs/check_tare_net.not-run.txt
+brik64 check ./logics/tare_net.pcd --json > logs/check_tare_net.json
 ```
+
+Report the exact exit code and verdict (`0` PASS, `1` REJECT, `2` usage/input/missing or rejected key, `3` INCONCLUSIVE, `4` internal, `5` transport/network error).
 
 ### Step 4: Write auditable reports
 
@@ -99,7 +90,7 @@ Never invent measurements, sample sizes, p-values, or validation passes. Keep th
 
 ## References
 
-- Study repository: https://github.com/brik64/silent-errors-ai-science
+- Study repository: https://github.com/brik64/silent-errors-ai-science#readme
 - Open draft methodology PR (not merged): https://github.com/brik64/silent-errors-ai-science/pull/6
 - Logic library docs: https://docs.brik64.tech/cli-v01/logic-library.md
 - Command reference: https://docs.brik64.tech/cli-v01/commands.md
