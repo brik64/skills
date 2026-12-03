@@ -1,7 +1,7 @@
 ---
 name: brik64-science
-version: 0.1.2
-description: BRIK64 discipline skill for scientific and laboratory workflows and the open reproducible-research methodology (SHA-256 frozen inputs, pinned logic import/verify, hosted brik64 check with BRIK64_CHECK_KEY, peer-review package layout, and the 4 DRAFT science/laboratory logics on brik64-logic main af2a36be). Use for scientific studies, laboratory calculations, or research packages with BRIK64 CLI v0.1.2.
+version: 0.1.3
+description: BRIK64 discipline skill for scientific and laboratory workflows and the open reproducible-research methodology (SHA-256 frozen inputs, pinned logic import/verify, hosted brik64 check, peer-review package layout, and the 4 DRAFT science/laboratory logics on brik64-logic main af2a36be). Use for scientific studies, laboratory calculations, or research packages with BRIK64 CLI v0.1.3.
 ---
 
 # BRIK64 Science Discipline Skill
@@ -50,7 +50,7 @@ Always pin either `--source <dir>` (local checkout of `brik64-logic`) or an expl
 ```bash
 mkdir -p logics logs
 
-# Record CLI metadata (engine.kind, origin, key_configured)
+# Record CLI metadata (engine.kind, origin, engine.key_source)
 brik64 version --json > logs/version.json
 
 # Import a verified DRAFT .pcd logic into logics/
@@ -68,9 +68,9 @@ brik64 logic verify ./logics/tare_net.pcd \
 
 ### Step 3: Run hosted `brik64 check`
 
-Read `logs/version.json`. If `key_configured` is false, stop and tell the user to set `BRIK64_CHECK_KEY`. Do not invent a `PASS`.
+Read `logs/version.json`. Stop and ask for a key only if `engine.key_source` is `none`; otherwise continue. Do not invent a `PASS`.
 
-Default origin is `https://check.brik64.tech`. Override with `--endpoint <url>` or `BRIK64_CHECK_ORIGIN`. Set `BRIK64_CHECK_KEY` before a non-loopback origin.
+Default origin is `https://check.brik64.tech`. Override with `--endpoint <url>` or `BRIK64_CHECK_ORIGIN`.
 
 ```bash
 brik64 check ./logics/tare_net.pcd --json > logs/check_tare_net.json

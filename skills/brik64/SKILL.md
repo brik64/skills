@@ -1,16 +1,16 @@
 ---
 name: brik64
-version: 0.1.2
-description: General BRIK64 system skill covering BRIK64 CLI v0.1.2 installation, hosted check, project audit (init, blueprint, audit), docs.brik64.tech, .pcd authoring, monomer selection, conceptual Polymer/EVA composition, the brik64/brik64-logic catalog, and the read-only brik64 mcp server. Use for any BRIK64 CLI, PCD, logic library, audit, or MCP task.
+version: 0.1.3
+description: General BRIK64 system skill covering BRIK64 CLI v0.1.3 installation, hosted check, project audit (init, blueprint, audit), docs.brik64.tech, .pcd authoring, monomer selection, conceptual Polymer/EVA composition, the brik64/brik64-logic catalog, and the read-only brik64 mcp server. Use for any BRIK64 CLI, PCD, logic library, audit, or MCP task.
 ---
 
-# BRIK64 General Skill (BRIK64 CLI v0.1.2)
+# BRIK64 General Skill (BRIK64 CLI v0.1.3)
 
-This is the core BRIK64 skill. Discipline skills (`brik64-science`, `brik64-code`, `brik64-finance`, `brik64-engineering`) defer to this skill for CLI, documentation, PCD, monomer, composition, validation, logic-library, and MCP fundamentals.
+This is the core skill for BRIK64. Discipline skills (`brik64-science`, `brik64-code`, `brik64-finance`, `brik64-engineering`) defer to this skill for CLI, documentation, PCD, monomer, composition, validation, logic-library, and MCP fundamentals.
 
 ## Scope and honesty rules
 
-BRIK64 CLI v0.1.2 commands (no others):
+BRIK64 CLI v0.1.3 commands (no others):
 
 1. `brik64 check <file.pcd> [--json] [--map <dir>] [--no-map] [--quiet] [--endpoint <url>]`
 2. `brik64 init [--profile startup|enterprise] [--structure modular|flat] [--force] [--json]`
@@ -29,11 +29,11 @@ Only use commands listed by `brik64 help`. `--engine` and `BRIK64_ENGINE` were r
 
 Do not invent CLI commands, flags, MCP tools, monomer names, or logic IDs. If an item is not in `brik64 help` or the pinned `brik64-logic` catalog, write **DESCONOCIDO** or **PLANNED** and stop.
 
-Before any hosted check or audit, run `brik64 version --json`. If `key_configured` is false, stop and tell the user to set `BRIK64_CHECK_KEY`. Never invent or simulate a `PASS`. Only the hosted engine produces verdicts. Always report the exact exit code and verdict.
+Before any hosted check or audit, run `brik64 version --json`. Stop and ask for a key only if `engine.key_source` is `none`; otherwise continue. Never invent or simulate a `PASS`. Only the hosted engine produces verdicts. Always report the exact exit code and verdict.
 
 A `PASS` is not a proof or compliance guarantee. Public checks report `Checked against rules R1-R9 (v0.1). This is not a proof of correctness.`
 
-Not in BRIK64 CLI v0.1.2: hosted collaboration, paid entitlements, and hosted MCP. The check engine is hosted. Telemetry defaults to a stub transport with no endpoint configured.
+Not in BRIK64 CLI v0.1.3: hosted collaboration, paid entitlements, and hosted MCP. The check engine is hosted. Telemetry defaults to a stub transport with no endpoint configured.
 
 ## 1. Install, key, and update
 
@@ -54,15 +54,17 @@ brik64 version --json
 brik64 help
 ```
 
-`brik64 version --json` reports the installed version, `engine.kind` `"hosted"`, `origin`, and `key_configured`.
+`brik64 --version` prints `brik64 0.1.3 (engine: hosted https://check.brik64.tech) key: preview (v0.1.3)` (or `key: set` / `key: missing`). `brik64 version --json` reports the installed version, `engine.kind` `"hosted"`, `origin`, `engine.key_configured`, and `engine.key_source` (`env` | `config` | `preview` | `none`). When the preview key is active, `engine.preview_key` is `public-preview-v013`.
+
+Official v0.1.3 builds embed that public preview key, so `check` and `audit` work on `https://check.brik64.tech` with no setup. The preview key is sent only to that origin and is never printed. `BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, overrides it. Request your own key at contact@brik64.tech (https://brik64.tech/contact). A configured key is a Bearer token and is never printed.
 
 ```bash
 export BRIK64_CHECK_KEY=<key>
 ```
 
-Request a key at contact@brik64.tech. You can also set `key_env` or `invite_key` in `.brik/check-client.json`. The key is sent as a Bearer token and is never printed.
+Stop and ask for a key only if `engine.key_source` is `none`; otherwise continue. If the preview key is rejected, the CLI exits `2` with `CHK_KEY_INVALID`: "The built-in v0.1.3 preview key was rejected. It has probably been revoked." Run `brik64 update`, see https://brik64.tech/cli, or export `BRIK64_CHECK_KEY`.
 
-Default origin is `https://check.brik64.tech`. Override with `--endpoint <url>` or `BRIK64_CHECK_ORIGIN`. An origin in `.brik/check-client.json` is used when those are unset. Set `BRIK64_CHECK_KEY` before a non-loopback origin. Loopback origins (`127.0.0.1`, `localhost`, `::1`) are for the local contract stub and may run without a key. This client does not evaluate rules and does not generate code.
+Default origin is `https://check.brik64.tech`. Override with `--endpoint <url>` or `BRIK64_CHECK_ORIGIN`. An origin in `.brik/check-client.json` is used when those are unset. Loopback origins (`127.0.0.1`, `localhost`, `::1`) are for the local contract stub and may run without a key. This client does not evaluate rules and does not generate code.
 
 `brik64 update` and `brik64 self-update` check for a newer CLI release and verify SHA-256 before applying. Flags: `--check`, `--dry-run`, `--no-update-check`, `--json`. Disable with `--no-update-check`, `BRIK64_NO_UPDATE=1`, or `update_check: false` in `config.json`. Exit codes: `0` up to date / checked / dry-run ok, `1` integrity failure, `2` usage error, `3` network/auth error, `4` internal. Today `@brik64/cli` is installed from `install.sh` / `install.ps1`; no public npm package or release binaries are published yet.
 
@@ -72,7 +74,7 @@ Docs and source: [https://docs.brik64.tech](https://docs.brik64.tech) · [brik64
 
 This is the workflow for "audit your project's code with BRIK64".
 
-1. `brik64 version --json`. If `key_configured` is false, stop and ask the user to set `BRIK64_CHECK_KEY` (request at contact@brik64.tech).
+1. `brik64 version --json`. Stop and ask for a key only if `engine.key_source` is `none`; otherwise continue.
 2. `brik64 init` once per repo. It does not call the network. It writes `.brik/config.json`, `.brik/pcd/README.md`, and `.brik/.gitignore`, and leaves an existing `.brik/check-client.json` in place. Default `--profile` is `startup`. Default `--structure` is `modular`. Replacing an existing `.brik/config.json` requires `--force` (otherwise exit `1`).
 3. `brik64 blueprint . --mermaid --json`. Local only: no network, no `BRIK64_CHECK_KEY`, no upload. Read `brik64-blueprint/operation-coverage.json` for decision candidates. `mode` is `pcd_ready` when at least one `.pcd` exists, otherwise `inspection_draft`.
 4. For each bounded decision candidate (gates, limits, pricing, eligibility, retries), author a `.pcd` in `.brik/pcd/` following [references/pcd-monomers-polymers.md](references/pcd-monomers-polymers.md), or import a catalog logic with `brik64 logic search` / `brik64 logic import --dest .brik/pcd`.
@@ -81,7 +83,7 @@ This is the workflow for "audit your project's code with BRIK64".
 
 Source code is never uploaded. Only `.pcd` files are sent.
 
-`brik64 audit` exit codes: `0` all PASS (or nothing to check), `1` any REJECT, `2` usage/missing or rejected key (`CHK_KEY_REQUIRED` / `CHK_KEY_INVALID`), `3` any INCONCLUSIVE, `5` transport. A missing key on a non-loopback origin exits `2` with `CHK_KEY_REQUIRED` and does not walk the tree. HTTP 401 and 403 exit `2` with `CHK_KEY_INVALID`. Default policy exits `1` on REJECT and `3` on INCONCLUSIVE. `--fail-on reject` exits `0` when the only verdicts are INCONCLUSIVE. `--fail-on inconclusive` keeps exit `3` for those verdicts.
+`brik64 audit` exit codes: `0` all PASS (or nothing to check), `1` any REJECT, `2` usage/missing or rejected key (`CHK_KEY_REQUIRED` / `CHK_KEY_INVALID`), `3` any INCONCLUSIVE, `5` transport. A missing key (`engine.key_source` is `none`) on a non-loopback origin exits `2` with `CHK_KEY_REQUIRED` ("BRIK64_CHECK_KEY is not set.") and does not walk the tree. HTTP 401 and 403 exit `2` with `CHK_KEY_INVALID`. Default policy exits `1` on REJECT and `3` on INCONCLUSIVE. `--fail-on reject` exits `0` when the only verdicts are INCONCLUSIVE. `--fail-on inconclusive` keeps exit `3` for those verdicts.
 
 Never invent a `PASS`.
 
@@ -136,7 +138,7 @@ Always report the exact exit code and verdict. Never invent or simulate a `PASS`
 ## 6. Write `.pcd`, select monomers, and reason about Polymers
 
 - **PCD authoring:** Write `.pcd` files manually (`PC <name>`, explicit `fn ...`, fail-closed branches returning defined values, no hidden external state). For a project audit, put them in `.brik/pcd/`. Only use commands listed by `brik64 help`.
-- **Monomers (core-first):** Only five direct numeric monomer calls are documented in the BRIK64 CLI v0.1.2 parser profile:
+- **Monomers (core-first):** Only five direct numeric monomer calls are documented in the BRIK64 CLI v0.1.3 parser profile:
   - `MC_00.ADD8`
   - `MC_01.SUB8`
   - `MC_02.MUL8`

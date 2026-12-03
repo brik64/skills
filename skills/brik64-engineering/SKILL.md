@@ -1,7 +1,7 @@
 ---
 name: brik64-engineering
-version: 0.1.2
-description: BRIK64 discipline skill for engineering workflows (civil-and-structural, control-systems, electrical, mechanical, robotics, thermal-and-hvac), documenting that the engineering domain on brik64-logic main af2a36be has 0 logics and 0 PLANNED slots as of 2026-11-29. Use for engineering domain inquiries with BRIK64 CLI v0.1.2.
+version: 0.1.3
+description: BRIK64 discipline skill for engineering workflows (civil-and-structural, control-systems, electrical, mechanical, robotics, thermal-and-hvac), documenting that the engineering domain on brik64-logic main af2a36be has 0 logics and 0 PLANNED slots as of 2026-11-29. Use for engineering domain inquiries with BRIK64 CLI v0.1.3.
 ---
 
 # BRIK64 Engineering Discipline Skill
@@ -29,6 +29,6 @@ brik64 logic list engineering --source ./brik64-logic
 
 3. **If authoring a local engineering `.pcd` circuit manually:** Follow `brik64`:
    - State physical units, bounds, and fail-closed safety limits explicitly in surrounding documentation and circuit branches.
-   - Use only documented BRIK64 CLI v0.1.2 PCD syntax and the five documented numeric monomer calls (`MC_00.ADD8` … `MC_04.MOD8`); mark any other monomer identifier **DESCONOCIDO**.
-   - Run `brik64 version --json`. If `key_configured` is false, stop and tell the user to set `BRIK64_CHECK_KEY`. Then run `brik64 check <file.pcd> --json` and report the exact exit code and verdict (`0` PASS, `1` REJECT, `2` usage/key/input, `3` INCONCLUSIVE, `4` internal, `5` transport). Never invent a `PASS`. A repository audit follows **Audit a project** in `brik64`.
+   - Use only documented BRIK64 CLI v0.1.3 PCD syntax and the five documented numeric monomer calls (`MC_00.ADD8` … `MC_04.MOD8`); mark any other monomer identifier **DESCONOCIDO**.
+   - Run `brik64 version --json`. Stop and ask for a key only if `engine.key_source` is `none`; otherwise continue. Then run `brik64 check <file.pcd> --json` and report the exact exit code and verdict (`0` PASS, `1` REJECT, `2` usage/key/input, `3` INCONCLUSIVE, `4` internal, `5` transport). Never invent a `PASS`. A repository audit follows **Audit a project** in `brik64`.
    - Keep the claim boundary explicit: `Checked against rules R1-R9 (v0.1). This is not a proof of correctness.`
