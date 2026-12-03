@@ -1,7 +1,7 @@
 ---
 name: brik64-science
-version: 0.1.3
-description: BRIK64 discipline skill for scientific and laboratory workflows and the open reproducible-research methodology (SHA-256 frozen inputs, pinned logic import/verify, hosted brik64 check, peer-review package layout, and the 4 DRAFT science/laboratory logics on brik64-logic main af2a36be). Use for scientific studies, laboratory calculations, or research packages with BRIK64 CLI v0.1.3.
+version: 0.1.4
+description: BRIK64 discipline skill for scientific and laboratory workflows and the open reproducible-research methodology (SHA-256 frozen inputs, pinned logic import/verify, hosted brik64 check, peer-review package layout, and the 4 DRAFT science/laboratory logics on brik64-logic main af2a36be). Use for scientific studies, laboratory calculations, or research packages with BRIK64 CLI v0.1.4.
 ---
 
 # BRIK64 Science Discipline Skill

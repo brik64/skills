@@ -1,16 +1,16 @@
 ---
 name: brik64
-version: 0.1.3
-description: General BRIK64 system skill covering BRIK64 CLI v0.1.3 installation, hosted check, project audit (init, blueprint, audit), docs.brik64.tech, .pcd authoring, monomer selection, conceptual Polymer/EVA composition, the brik64/brik64-logic catalog, and the read-only brik64 mcp server. Use for any BRIK64 CLI, PCD, logic library, audit, or MCP task.
+version: 0.1.4
+description: General BRIK64 system skill covering BRIK64 CLI v0.1.4 installation, hosted check, project audit (init, blueprint, audit), docs.brik64.tech, .pcd authoring, monomer selection, conceptual Polymer/EVA composition, the brik64/brik64-logic catalog, and the read-only brik64 mcp server. Use for any BRIK64 CLI, PCD, logic library, audit, or MCP task.
 ---
 
-# BRIK64 General Skill (BRIK64 CLI v0.1.3)
+# BRIK64 General Skill (BRIK64 CLI v0.1.4)
 
 This is the core skill for BRIK64. Discipline skills (`brik64-science`, `brik64-code`, `brik64-finance`, `brik64-engineering`) defer to this skill for CLI, documentation, PCD, monomer, composition, validation, logic-library, and MCP fundamentals.
 
 ## Scope and honesty rules
 
-BRIK64 CLI v0.1.3 commands (no others):
+BRIK64 CLI v0.1.4 commands (no others):
 
 1. `brik64 check <file.pcd> [--json] [--map <dir>] [--no-map] [--quiet] [--endpoint <url>]`
 2. `brik64 init [--profile startup|enterprise] [--structure modular|flat] [--force] [--json]`
@@ -33,7 +33,7 @@ Before any hosted check or audit, run `brik64 version --json`. Stop and ask for 
 
 A `PASS` is not a proof or compliance guarantee. Public checks report `Checked against rules R1-R9 (v0.1). This is not a proof of correctness.`
 
-Not in BRIK64 CLI v0.1.3: hosted collaboration, paid entitlements, and hosted MCP. The check engine is hosted. Telemetry defaults to a stub transport with no endpoint configured.
+Not in BRIK64 CLI v0.1.4: hosted collaboration, paid entitlements, and hosted MCP. The check engine is hosted. Telemetry defaults to a stub transport with no endpoint configured.
 
 ## 1. Install, key, and update
 
@@ -54,19 +54,19 @@ brik64 version --json
 brik64 help
 ```
 
-`brik64 --version` prints `brik64 0.1.3 (engine: hosted https://check.brik64.tech) key: built-in (v0.1.3)` (or `key: set` / `key: missing`). `brik64 version --json` reports the installed version, `engine.kind` `"hosted"`, `origin`, `engine.key_configured`, and `engine.key_source` (`env` | `config` | `builtin` | `none`). When the built-in key is active, `engine.builtin_key` is `public-v013`.
+`brik64 --version` prints `brik64 0.1.4 (engine: hosted https://check.brik64.tech) key: built-in (v0.1.4)` (or `key: set` / `key: missing`). `brik64 version --json` reports the installed version, `engine.kind` `"hosted"`, `origin`, `engine.key_configured`, and `engine.key_source` (`env` | `config` | `builtin` | `none`). When the built-in key is active, `engine.builtin_key` reports the built-in key id.
 
-Official v0.1.3 builds embed that built-in key, so `check` and `audit` work on `https://check.brik64.tech` with no setup. The built-in key is sent only to that origin and is never printed. `BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, overrides it. Request your own key at brik64.tech/contact?intent=access or contact@brik64.tech (https://brik64.tech/contact?intent=access). A configured key is a Bearer token and is never printed.
+Official v0.1.4 builds embed that built-in key, so `check` and `audit` work on `https://check.brik64.tech` with no setup. The built-in key is sent only to that origin and is never printed. `BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, overrides it. Request your own key at brik64.tech/contact?intent=access or contact@brik64.tech (https://brik64.tech/contact?intent=access). A configured key is a Bearer token and is never printed.
 
 ```bash
 export BRIK64_CHECK_KEY=<key>
 ```
 
-Stop and ask for a key only if `engine.key_source` is `none`; otherwise continue. If the built-in key is rejected, the CLI exits `2` with `CHK_KEY_INVALID`: "The built-in v0.1.3 key was rejected. It has probably been revoked." Run `brik64 update`, see https://brik64.tech/cli, or export `BRIK64_CHECK_KEY`.
+Stop and ask for a key only if `engine.key_source` is `none`; otherwise continue. If the built-in key is rejected, the CLI exits `2` with `CHK_KEY_INVALID`: "The built-in v0.1.4 key was rejected. It has probably been revoked." Run `brik64 update`, see https://brik64.tech/cli, or export `BRIK64_CHECK_KEY`.
 
 Default origin is `https://check.brik64.tech`. Override with `--endpoint <url>` or `BRIK64_CHECK_ORIGIN`. An origin in `.brik/check-client.json` is used when those are unset. Loopback origins (`127.0.0.1`, `localhost`, `::1`) are for the local contract stub and may run without a key. This client does not evaluate rules and does not generate code.
 
-`brik64 update` and `brik64 self-update` check for a newer CLI release and verify SHA-256 before applying. Flags: `--check`, `--dry-run`, `--no-update-check`, `--json`. Disable with `--no-update-check`, `BRIK64_NO_UPDATE=1`, or `update_check: false` in `config.json`. Exit codes: `0` up to date / checked / dry-run ok, `1` integrity failure, `2` usage error, `3` network/auth error, `4` internal. Today `@brik64/cli` is installed from `install.sh` / `install.ps1`; no public npm package or release binaries are published yet.
+`brik64 update` and `brik64 self-update` check for a newer CLI release and verify SHA-256 before applying. Flags: `--check`, `--dry-run`, `--no-update-check`, `--json`. Disable with `--no-update-check`, `BRIK64_NO_UPDATE=1`, or `update_check: false` in `config.json`. Exit codes: `0` up to date / checked / dry-run ok, `1` integrity failure, `2` usage error, `3` network/auth error, `4` internal. Official signed release builds are published on GitHub Releases (https://github.com/brik64/brik64#readme) and install with `install.sh` / `install.ps1`. They include a built-in key, so `brik64 check` and `brik64 audit` work out of the box. There is no public npm package.
 
 Docs and source: [https://docs.brik64.tech](https://docs.brik64.tech) · [brik64/brik64](https://github.com/brik64/brik64#readme). Flag detail: [references/cli-and-mcp.md](references/cli-and-mcp.md).
 
@@ -77,7 +77,7 @@ This is the workflow for "audit your project's code with BRIK64".
 1. `brik64 version --json`. Stop and ask for a key only if `engine.key_source` is `none`; otherwise continue.
 2. `brik64 init` once per repo. It does not call the network. It writes `.brik/config.json`, `.brik/pcd/README.md`, and `.brik/.gitignore`, and leaves an existing `.brik/check-client.json` in place. Default `--profile` is `startup`. Default `--structure` is `modular`. Replacing an existing `.brik/config.json` requires `--force` (otherwise exit `1`).
 3. `brik64 blueprint . --mermaid --json`. Local only: no network, no `BRIK64_CHECK_KEY`, no upload. Read `brik64-blueprint/operation-coverage.json` for decision candidates. `mode` is `pcd_ready` when at least one `.pcd` exists, otherwise `inspection_draft`.
-4. For each bounded decision candidate (gates, limits, pricing, eligibility, retries), author a `.pcd` in `.brik/pcd/` following [references/pcd-monomers-polymers.md](references/pcd-monomers-polymers.md), or import a catalog logic with `brik64 logic search` / `brik64 logic import --dest .brik/pcd`.
+4. For each bounded decision candidate (gates, limits, pricing, eligibility, retries), author a `.pcd` in `.brik/pcd/` following [references/pcd-monomers-polymers.md](references/pcd-monomers-polymers.md), or import a catalog logic with `brik64 logic search` / `brik64 logic import --dest .brik/pcd`. End every circuit with a concrete `OUTPUT (...)` statement; without it the hosted engine returns REJECT `pcd_missing_output` (CLI v0.1.4).
 5. `brik64 audit . --json`. Sends each `.pcd` to the hosted engine. Read `.brik/audit/audit-report.json` and `.brik/audit/BRIK64_AUDIT_REPORT.md`.
 6. Report a table: file, verdict, exit code, `request_id`; plus mode (`checked` or `inspection_draft`).
 
@@ -137,14 +137,41 @@ Always report the exact exit code and verdict. Never invent or simulate a `PASS`
 
 ## 6. Write `.pcd`, select monomers, and reason about Polymers
 
-- **PCD authoring:** Write `.pcd` files manually (`PC <name>`, explicit `fn ...`, fail-closed branches returning defined values, no hidden external state). For a project audit, put them in `.brik/pcd/`. Only use commands listed by `brik64 help`.
-- **Monomers (core-first):** Only five direct numeric monomer calls are documented in the BRIK64 CLI v0.1.3 parser profile:
-  - `MC_00.ADD8`
-  - `MC_01.SUB8`
-  - `MC_02.MUL8`
-  - `MC_03.DIV8`
-  - `MC_04.MOD8`
-  - **DESCONOCIDO:** The complete 128-name monomer catalog is not published on public docs (2026-11-29). Never invent `MC_05` or other identifiers.
+- **PCD authoring:** Write `.pcd` files manually (`PC <name>`, explicit `fn ...`, fail-closed branches returning defined values, no hidden external state). End every circuit with a concrete `OUTPUT (...)` statement; without it the hosted engine returns REJECT `pcd_missing_output` (CLI v0.1.4). For a project audit, put them in `.brik/pcd/`. Only use commands listed by `brik64 help`. Use standard arithmetic operators (`+`, `-`, `*`) in checkable `.pcd` files. Verified closed circuits:
+
+```pcd
+PC order_risk {
+    fn evaluate(amount, limit) {
+        if (amount <= 0) {
+            return 0;
+        }
+
+        if (limit <= 0) {
+            return 0;
+        }
+
+        if (amount > limit) {
+            return 0;
+        }
+
+        return 1;
+    }
+
+    OUTPUT (evaluate(50, 100));
+}
+```
+
+```pcd
+PC add_gate {
+    fn add_gate(a, b) {
+        return a + b;
+    }
+
+    OUTPUT (add_gate(10, 20));
+}
+```
+
+- **Monomers (core-first):** Monomer identifiers such as `MC_00.ADD8` are catalog names; the hosted engine does not execute direct monomer calls yet and returns REJECT `pcd_unsupported_construct`, so use standard arithmetic operators in checkable `.pcd` files. **DESCONOCIDO:** The complete 128-name monomer catalog is not published on public docs (2026-11-29). Never invent `MC_05` or other identifiers.
 - **Polymer composition (conceptual):** There is no polymerize command. `brik64 blueprint` only writes a local repository blueprint. Reason conceptually with `Monomer -> PCD Blueprint -> Polymer -> Application/System topology` and EVA (sequential, conditional, parallel) while checking individual `.pcd` files.
 
 This public theory comes from **Digital Circuitality**, published on [Academia.edu](https://ub.academia.edu/CarlosPerez) and on Zenodo:

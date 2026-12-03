@@ -10,6 +10,7 @@ PCD (**Program Circuit Description**) is a circuit blueprint for bounded logic, 
 2. Declare explicit inputs and output values.
 3. Specify fail-closed branches first (invalid, out-of-range, or zero/negative inputs block).
 4. Write the `.pcd` file manually and review every branch. For a project audit, save it under `.brik/pcd/` (`brik64 init` creates that directory). Only use commands listed by `brik64 help`.
+5. End every circuit with a concrete `OUTPUT (...)` statement; without it the hosted engine returns REJECT `pcd_missing_output` (CLI v0.1.4). Use standard arithmetic operators (`+`, `-`, `*`) in checkable `.pcd` files.
 
 Public tutorial example (`order_risk`):
 
@@ -30,16 +31,20 @@ PC order_risk {
 
         return 1;
     }
+
+    OUTPUT (evaluate(50, 100));
 }
 ```
 
-Direct numeric monomer call example (BRIK64 CLI v0.1.3 parser profile):
+Closed arithmetic example:
 
 ```pcd
-PC add8_gate {
-    fn add8_gate(a: i64, b: i64) -> i64 {
-        return MC_00.ADD8(a, b);
+PC add_gate {
+    fn add_gate(a, b) {
+        return a + b;
     }
+
+    OUTPUT (add_gate(10, 20));
 }
 ```
 
@@ -58,10 +63,11 @@ When editing an enveloped PCD: update `pcd_source`, recompute `canonical.semanti
 
 - Bounded requirement restated; inputs and outputs named.
 - Fail-closed behavior explicit; every branch returns a value.
-- Only documented BRIK64 CLI v0.1.3 syntax and monomers used.
+- End every circuit with a concrete `OUTPUT (...)` statement; without it the hosted engine returns REJECT `pcd_missing_output` (CLI v0.1.4).
+- Monomer identifiers such as `MC_00.ADD8` are catalog names; the hosted engine does not execute direct monomer calls yet and returns REJECT `pcd_unsupported_construct`, so use standard arithmetic operators in checkable `.pcd` files.
 - No hidden external state or source context required to review the circuit.
 
-## Monomer selection (BRIK64 CLI v0.1.3 scope)
+## Monomer selection (BRIK64 CLI v0.1.4 scope)
 
 > Core-first. Extended only when necessary and explicitly justified.
 
@@ -89,9 +95,9 @@ Evidence status:
 | Crypto-shaped helpers | Digest or integrity helpers only when the trust boundary is explicit. |
 | Specialized / extended domains | Network, graphics, audio, filesystem extensions, concurrency, or interop needing an external contract. |
 
-### Documented BRIK64 CLI v0.1.3 callable names and catalog boundary
+### Monomer catalog names (BRIK64 CLI v0.1.4)
 
-Only five direct numeric monomer calls are documented in the BRIK64 CLI v0.1.3 parser profile: `MC_00.ADD8`, `MC_01.SUB8`, `MC_02.MUL8`, `MC_03.DIV8`, `MC_04.MOD8`.
+Monomer identifiers such as `MC_00.ADD8` are catalog names; the hosted engine does not execute direct monomer calls yet and returns REJECT `pcd_unsupported_construct`, so use standard arithmetic operators in checkable `.pcd` files.
 
 **DESCONOCIDO:** The complete numbered catalog of 128 named monomers is **not** published on public BRIK64 documentation pages (verified 2026-11-29). Do not invent `MC_05` or other identifiers. Describe unlisted operations at the family level, mark the exact identifier **DESCONOCIDO**, and flag for review.
 
@@ -107,7 +113,7 @@ Inputs / outputs / blocked cases:
 Evidence status:
 ```
 
-## Polymer composition and EVA structure (conceptual in BRIK64 CLI v0.1.3)
+## Polymer composition and EVA structure (conceptual in BRIK64 CLI v0.1.4)
 
 ```text
 Monomer -> PCD Blueprint -> Polymer -> Application/System topology
@@ -121,7 +127,7 @@ Monomer -> PCD Blueprint -> Polymer -> Application/System topology
 | Polymer | A composed logic unit built from one or more PCD candidates and their dependencies. |
 | Application/System topology | Larger graph of Polymers, artifacts, and integration boundaries. |
 
-**BRIK64 CLI v0.1.3 boundary:** There is no polymerize command. `brik64 blueprint [path] [--out brik64-blueprint] [--mermaid] [--json]` writes a local repository blueprint and does not upload source. Practical work inspects, imports, verifies, and checks individual `.pcd` files with `brik64 check` or `brik64 audit`. Only use commands listed by `brik64 help`.
+**BRIK64 CLI v0.1.4 boundary:** There is no polymerize command. `brik64 blueprint [path] [--out brik64-blueprint] [--mermaid] [--json]` writes a local repository blueprint and does not upload source. Practical work inspects, imports, verifies, and checks individual `.pcd` files with `brik64 check` or `brik64 audit`. Only use commands listed by `brik64 help`.
 
 ### Failure propagation and review rules
 
