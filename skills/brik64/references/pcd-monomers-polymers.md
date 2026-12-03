@@ -9,7 +9,7 @@ PCD (**Program Circuit Description**) is a circuit blueprint for bounded logic, 
 1. Restate the requirement in bounded behavioral form.
 2. Declare explicit inputs and output values.
 3. Specify fail-closed branches first (invalid, out-of-range, or zero/negative inputs block).
-4. Write the `.pcd` file manually and review every branch (`brik64 pcd generate` is **not** on the BRIK64 CLI v0.1).
+4. Write the `.pcd` file manually and review every branch. For a project audit, save it under `.brik/pcd/` (`brik64 init` creates that directory). Only use commands listed by `brik64 help`.
 
 Public tutorial example (`order_risk`):
 
@@ -33,7 +33,7 @@ PC order_risk {
 }
 ```
 
-Direct numeric monomer call example (v0.1 parser profile):
+Direct numeric monomer call example (BRIK64 CLI v0.1.2 parser profile):
 
 ```pcd
 PC add8_gate {
@@ -58,10 +58,10 @@ When editing an enveloped PCD: update `pcd_source`, recompute `canonical.semanti
 
 - Bounded requirement restated; inputs and outputs named.
 - Fail-closed behavior explicit; every branch returns a value.
-- Only documented v0.1 syntax and monomers used.
+- Only documented BRIK64 CLI v0.1.2 syntax and monomers used.
 - No hidden external state or source context required to review the circuit.
 
-## Monomer selection (public v0.1 scope)
+## Monomer selection (BRIK64 CLI v0.1.2 scope)
 
 > Core-first. Extended only when necessary and explicitly justified.
 
@@ -89,9 +89,9 @@ Evidence status:
 | Crypto-shaped helpers | Digest or integrity helpers only when the trust boundary is explicit. |
 | Specialized / extended domains | Network, graphics, audio, filesystem extensions, concurrency, or interop needing an external contract. |
 
-### Documented v0.1 callable names and catalog boundary
+### Documented BRIK64 CLI v0.1.2 callable names and catalog boundary
 
-Only five direct numeric monomer calls are documented in the public v0.1 parser profile: `MC_00.ADD8`, `MC_01.SUB8`, `MC_02.MUL8`, `MC_03.DIV8`, `MC_04.MOD8`.
+Only five direct numeric monomer calls are documented in the BRIK64 CLI v0.1.2 parser profile: `MC_00.ADD8`, `MC_01.SUB8`, `MC_02.MUL8`, `MC_03.DIV8`, `MC_04.MOD8`.
 
 **DESCONOCIDO:** The complete numbered catalog of 128 named monomers is **not** published on public BRIK64 documentation pages (verified 2026-11-29). Do not invent `MC_05` or other identifiers. Describe unlisted operations at the family level, mark the exact identifier **DESCONOCIDO**, and flag for review.
 
@@ -107,7 +107,7 @@ Inputs / outputs / blocked cases:
 Evidence status:
 ```
 
-## Polymer composition and EVA structure (conceptual in v0.1)
+## Polymer composition and EVA structure (conceptual in BRIK64 CLI v0.1.2)
 
 ```text
 Monomer -> PCD Blueprint -> Polymer -> Application/System topology
@@ -121,7 +121,7 @@ Monomer -> PCD Blueprint -> Polymer -> Application/System topology
 | Polymer | A composed logic unit built from one or more PCD candidates and their dependencies. |
 | Application/System topology | Larger graph of Polymers, artifacts, and integration boundaries. |
 
-**CLI v0.1 boundary:** The BRIK64 CLI v0.1 has **no** `brik64 polymerize` command. Do not claim automated polymer build artifacts exist in CLI v0.1. Practical v0.1 work inspects, pulls, verifies, and checks individual `.pcd` files.
+**BRIK64 CLI v0.1.2 boundary:** There is no polymerize command. `brik64 blueprint [path] [--out brik64-blueprint] [--mermaid] [--json]` writes a local repository blueprint and does not upload source. Practical work inspects, imports, verifies, and checks individual `.pcd` files with `brik64 check` or `brik64 audit`. Only use commands listed by `brik64 help`.
 
 ### Failure propagation and review rules
 

@@ -1,99 +1,149 @@
 ---
 name: brik64
-description: General BRIK64 system skill covering BRIK64 CLI v0.1 installation and updates, safe consultation of docs.brik64.tech, .pcd authoring and review, monomer selection, conceptual Polymer/EVA composition, CLI validation (brik64 check and logic verify), the brik64/brik64-logic catalog, and the bundled read-only brik64 mcp server. Use for any BRIK64 CLI, PCD, logic library, or MCP task.
+version: 0.1.2
+description: General BRIK64 system skill covering BRIK64 CLI v0.1.2 installation, hosted check, project audit (init, blueprint, audit), docs.brik64.tech, .pcd authoring, monomer selection, conceptual Polymer/EVA composition, the brik64/brik64-logic catalog, and the read-only brik64 mcp server. Use for any BRIK64 CLI, PCD, logic library, audit, or MCP task.
 ---
 
-# BRIK64 General Skill (BRIK64 CLI v0.1)
+# BRIK64 General Skill (BRIK64 CLI v0.1.2)
 
-This is the core BRIK64 skill. Discipline skills (`brik64-science`, `brik64-code`, `brik64-finance`, `brik64-engineering`) defer to this skill for all CLI, documentation, PCD, monomer, composition, validation, logic-library, and MCP fundamentals.
+This is the core BRIK64 skill. Discipline skills (`brik64-science`, `brik64-code`, `brik64-finance`, `brik64-engineering`) defer to this skill for CLI, documentation, PCD, monomer, composition, validation, logic-library, and MCP fundamentals.
 
-## Scope and honesty rules (snapshot 2026-11-29)
+## Scope and honesty rules
 
-- **Real CLI v0.1 command surface only:**
-  - `brik64 check`
-  - `brik64 logic` (`list`, `show`, `search`, `import`, `pull`, `cache`, `verify`, `update`)
-  - `brik64 mcp` (and binary `brik64-logic-mcp`)
-  - `brik64 telemetry` (`status`, `off`, `on`, `explain`)
-  - `brik64 update` / `brik64 self-update`
-  - `brik64 version`
-  - `brik64 help`
-- **Do not invent** CLI commands, flags, MCP tools, monomer names, or logic IDs. If an item is not in `brik64 help`, `/cli-v01/*`, or the pinned `brik64-logic` catalog, write **DESCONOCIDO** or **PLANNED** and stop.
-- **Fail-closed validation:** `brik64 check` has no default origin and does not evaluate rules itself. If `brik64`, an HTTP `check-service-v0.1` origin, or a configured local engine adapter (`--engine` / `BRIK64_ENGINE`) is missing, **stop and report**. Never invent or simulate a `PASS`.
-- **Claim boundary:** Public CLI checks report `Checked against rules R1-R9 (v0.1). This is not a proof of correctness.` Never overstate a `PASS` as a proof or compliance guarantee.
-- **Not active in v0.1:** Hosted collaboration, cloud execution, paid entitlements, hosted MCP, and hosted telemetry ingestion are not active in v0.1.
+BRIK64 CLI v0.1.2 commands (no others):
 
-## 1. Install, verify, and update (BRIK64 CLI v0.1)
+1. `brik64 check <file.pcd> [--json] [--map <dir>] [--no-map] [--quiet] [--endpoint <url>]`
+2. `brik64 init [--profile startup|enterprise] [--structure modular|flat] [--force] [--json]`
+3. `brik64 audit [path] [--out .brik/audit] [--json] [--endpoint <url>] [--no-map] [--fail-on reject|inconclusive]`
+4. `brik64 blueprint [path] [--out brik64-blueprint] [--mermaid] [--json]`
+5. `brik64 logic <list|show|search|import|pull|cache|verify|update>`
+6. `brik64 mcp [--ref <tag|sha>] [--offline] [--source <dir>]` (binary `brik64-logic-mcp` accepts the same flags)
+7. `brik64 telemetry <status|off|on|explain>`
+8. `brik64 update` / `brik64 self-update` `[--check] [--dry-run] [--no-update-check] [--json]`
+9. `brik64 version [--json]` / `brik64 --version`
+10. `brik64 help [command]`
 
-The BRIK64 CLI (v0.1.0, unpublished) is **not** published to npm or GitHub Releases, and there is **no** public `curl` installer. Public CLI documentation and showcase links live in [`brik64/brik64`](https://github.com/brik64/brik64) (requires **Node.js `>= 20`**) and [Installation](https://docs.brik64.tech/cli-v01/install).
+Global flags: `--json`, `--quiet` / `-q`, `--no-banner`, `--no-color` (also `NO_COLOR`), `--no-update-check`, `--version` / `-v`, `--help` / `-h`.
 
-Verify with:
+Only use commands listed by `brik64 help`. `--engine` and `BRIK64_ENGINE` were removed and exit 2.
+
+Do not invent CLI commands, flags, MCP tools, monomer names, or logic IDs. If an item is not in `brik64 help` or the pinned `brik64-logic` catalog, write **DESCONOCIDO** or **PLANNED** and stop.
+
+Before any hosted check or audit, run `brik64 version --json`. If `key_configured` is false, stop and tell the user to set `BRIK64_CHECK_KEY`. Never invent or simulate a `PASS`. Only the hosted engine produces verdicts. Always report the exact exit code and verdict.
+
+A `PASS` is not a proof or compliance guarantee. Public checks report `Checked against rules R1-R9 (v0.1). This is not a proof of correctness.`
+
+Not in BRIK64 CLI v0.1.2: hosted collaboration, paid entitlements, and hosted MCP. The check engine is hosted. Telemetry defaults to a stub transport with no endpoint configured.
+
+## 1. Install, key, and update
+
+Linux/macOS:
 
 ```bash
-brik64 version
+curl -fsSL https://dl.brik64.tech/install.sh | bash
+```
+
+Windows:
+
+```powershell
+irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex
+```
+
+```bash
 brik64 version --json
 brik64 help
 ```
 
-With no check origin configured, `brik64 version --json` reports `engine.kind: "none"`, `mode: "stub"`, and `fingerprint: null`. Follow [Installation](https://docs.brik64.tech/cli-v01/install) and [Updates](https://docs.brik64.tech/cli-v01/updates) for current status. Inspect release-channel status without modifying files via `brik64 update --check` or `brik64 self-update --dry-run --json`.
+`brik64 version --json` reports the installed version, `engine.kind` `"hosted"`, `origin`, and `key_configured`.
 
-See [references/cli-and-mcp.md](references/cli-and-mcp.md) for installer details, running without installing, and `BRIK64_NO_UPDATE=1`.
+```bash
+export BRIK64_CHECK_KEY=<key>
+```
 
-## 2. Consult documentation safely
+Request a key at contact@brik64.tech. You can also set `key_env` or `invite_key` in `.brik/check-client.json`. The key is sent as a Bearer token and is never printed.
 
-- Main site: https://docs.brik64.tech
-- Compact index: https://docs.brik64.tech/llms.txt
-- Full markdown bundle: https://docs.brik64.tech/llms-full.txt
-- CLI v0.1 reference: https://docs.brik64.tech/cli-v01/commands.md
-- Current availability: https://docs.brik64.tech/current-availability.md
+Default origin is `https://check.brik64.tech`. Override with `--endpoint <url>` or `BRIK64_CHECK_ORIGIN`. An origin in `.brik/check-client.json` is used when those are unset. Set `BRIK64_CHECK_KEY` before a non-loopback origin. Loopback origins (`127.0.0.1`, `localhost`, `::1`) are for the local contract stub and may run without a key. This client does not evaluate rules and does not generate code.
 
-**Stale `llms.txt` warning (observed 2026-11-29):** `llms.txt` still lists legacy `/cli/` pages (`blueprint`, `init`, `pcd-generate`, `polymerize`, `compile-test`, `doctor`, etc.) that are **not** on the BRIK64 CLI v0.1. Always prefer `/cli-v01/*` and cross-check every command against `brik64 help` and `brik64 help <command>`. Never tell a user or agent to run a command that exists only in `llms.txt` and not in `brik64 help`.
+`brik64 update` and `brik64 self-update` check for a newer CLI release and verify SHA-256 before applying. Flags: `--check`, `--dry-run`, `--no-update-check`, `--json`. Disable with `--no-update-check`, `BRIK64_NO_UPDATE=1`, or `update_check: false` in `config.json`. Exit codes: `0` up to date / checked / dry-run ok, `1` integrity failure, `2` usage error, `3` network/auth error, `4` internal. Today `@brik64/cli` is installed from `install.sh` / `install.ps1`; no public npm package or release binaries are published yet.
 
-## 3. Use the logic library (`brik64 logic`)
+Docs and source: [https://docs.brik64.tech](https://docs.brik64.tech) · [brik64/brik64](https://github.com/brik64/brik64#readme). Flag detail: [references/cli-and-mcp.md](references/cli-and-mcp.md).
 
-**Pinning warning (observed 2026-11-29):**
-- CLI default `--ref` is `bc57c0e` (`bc57c0e9cf9749bf4d3f3bcc59dacd425748e485`).
-- `brik64-logic` `main` is `af2a36be` (`af2a36be02bbc924b18b9ccdb0e4f1f2eaa02703`).
-- **Do not assume they match.** Prefer `--source <dir>` (local checkout) or an explicit recorded `--ref <sha>` on every command.
+## 2. Audit a project
 
-Auth resolution for private `brik64/brik64-logic`: `GITHUB_TOKEN` -> `GH_TOKEN` -> `gh auth token`. Use `--offline` for cache-only mode or `--source <dir>` for a local checkout.
+This is the workflow for "audit your project's code with BRIK64".
+
+1. `brik64 version --json`. If `key_configured` is false, stop and ask the user to set `BRIK64_CHECK_KEY` (request at contact@brik64.tech).
+2. `brik64 init` once per repo. It does not call the network. It writes `.brik/config.json`, `.brik/pcd/README.md`, and `.brik/.gitignore`, and leaves an existing `.brik/check-client.json` in place. Default `--profile` is `startup`. Default `--structure` is `modular`. Replacing an existing `.brik/config.json` requires `--force` (otherwise exit `1`).
+3. `brik64 blueprint . --mermaid --json`. Local only: no network, no `BRIK64_CHECK_KEY`, no upload. Read `brik64-blueprint/operation-coverage.json` for decision candidates. `mode` is `pcd_ready` when at least one `.pcd` exists, otherwise `inspection_draft`.
+4. For each bounded decision candidate (gates, limits, pricing, eligibility, retries), author a `.pcd` in `.brik/pcd/` following [references/pcd-monomers-polymers.md](references/pcd-monomers-polymers.md), or import a catalog logic with `brik64 logic search` / `brik64 logic import --dest .brik/pcd`.
+5. `brik64 audit . --json`. Sends each `.pcd` to the hosted engine. Read `.brik/audit/audit-report.json` and `.brik/audit/BRIK64_AUDIT_REPORT.md`.
+6. Report a table: file, verdict, exit code, `request_id`; plus mode (`checked` or `inspection_draft`).
+
+Source code is never uploaded. Only `.pcd` files are sent.
+
+`brik64 audit` exit codes: `0` all PASS (or nothing to check), `1` any REJECT, `2` usage/missing or rejected key (`CHK_KEY_REQUIRED` / `CHK_KEY_INVALID`), `3` any INCONCLUSIVE, `5` transport. A missing key on a non-loopback origin exits `2` with `CHK_KEY_REQUIRED` and does not walk the tree. HTTP 401 and 403 exit `2` with `CHK_KEY_INVALID`. Default policy exits `1` on REJECT and `3` on INCONCLUSIVE. `--fail-on reject` exits `0` when the only verdicts are INCONCLUSIVE. `--fail-on inconclusive` keeps exit `3` for those verdicts.
+
+Never invent a `PASS`.
+
+## 3. Consult documentation
+
+- https://docs.brik64.tech
+- https://docs.brik64.tech/llms.txt
+- https://docs.brik64.tech/llms-full.txt
+- https://docs.brik64.tech/cli-v01/commands.md
+- https://docs.brik64.tech/current-availability.md
+
+Only use commands listed by `brik64 help`.
+
+## 4. Logic library (`brik64 logic`)
+
+Subcommands: `list [node-id]`, `show <logic-id>`, `search <query>`, `import <logic-id>`, `pull <logic-id>` (alias of `import`), `cache <status|path|clear>`, `verify <file.pcd|logic-id>`, `update`.
+
+Common flags: `--ref <tag|sha>` (default `bc57c0e`), `--offline`, `--source <dir>`, `--json`, `--help` / `-h`.
+
+Search flags: `--area <node-id>`, `--domain <domain>`, `--status <VALIDATED|DRAFT|PLANNED>`, `--limit <n>`.
+
+Import / pull flags: `--dest <dir>` (default `.`), `--check`, `--dry-run`, `--force` / `--yes`.
+
+Cache / verify / update flags: `--all` (`cache path` or `cache clear` across refs), `--dry-run` (`cache clear` or `update`), `--id <logic-id>` when verifying a local `.pcd`.
+
+Exit codes: `0` success, `1` not found / planned / digest mismatch, `2` usage error, `3` offline / auth / fetch error, `4` internal.
+
+Do not assume the CLI default `--ref` `bc57c0e` matches `brik64-logic` `main` `af2a36be` (`af2a36be02bbc924b18b9ccdb0e4f1f2eaa02703`, 2026-11-29). Prefer `--source <dir>` or an explicit recorded `--ref`. Catalog: [brik64/brik64-logic](https://github.com/brik64/brik64-logic#readme).
 
 ```bash
 brik64 logic list --ref <recorded-ref>
-brik64 logic list <domain/area> --ref <recorded-ref>
+brik64 logic search <query> --area <node-id> --status VALIDATED --ref <recorded-ref>
 brik64 logic show <logic-id> --ref <recorded-ref> --json
-brik64 logic search <query> --area <domain/area> --ref <recorded-ref>
-brik64 logic pull <logic-id> --dest ./logics --ref <recorded-ref>   # alias of import
+brik64 logic import <logic-id> --dest .brik/pcd --ref <recorded-ref> --json
 brik64 logic verify ./logics/<file>.pcd --id <logic-id> --ref <recorded-ref> --json
 brik64 logic cache status
-brik64 logic update --ref <recorded-ref> --dry-run
+brik64 logic update --dry-run
 ```
 
-`import` / `pull` verifies SHA-256 against `catalog/index.json` and `logic.json`, and refuses `PLANNED` entries (no `.pcd`) or SHA-256 mismatches with exit `1`.
-
-## 4. Validate with CLI (`brik64 check` & `brik64 logic verify`)
-
-1. Record CLI and engine metadata first: `brik64 version --json`.
-2. Import and verify `.pcd` integrity with `brik64 logic import` / `pull` and `brik64 logic verify`.
-3. Run `brik64 check` **only** when an HTTP `check-service-v0.1` origin (`--endpoint <url>` / `BRIK64_CHECK_ORIGIN`) or a configured local engine adapter (`--engine <path>` / `BRIK64_ENGINE`) is available:
+## 5. Check one `.pcd` (`brik64 check`)
 
 ```bash
-brik64 check ./logics/<file>.pcd --endpoint http://127.0.0.1:8787 --json
-brik64 check ./logics/<file>.pcd --engine /path/to/engine-adapter --json
+brik64 check path/to/file.pcd --json
 ```
 
-Exit codes: `0` = `PASS` / success; `1` = `REJECT` / `PLANNED` refusal / SHA-256 mismatch / overwrite blocked; `2` = usage or invalid input; `3` = `INCONCLUSIVE`, missing origin/engine, offline cache miss, auth or network error; `4` = internal error.
+Flags: `--json`, `--map <dir>`, `--no-map`, `--quiet`, `--endpoint <url>`.
 
-## 5. Write `.pcd`, select monomers, and reason about Polymers
+Exit codes: `0` PASS, `1` REJECT, `2` usage/key/input, `3` INCONCLUSIVE, `4` internal, `5` transport.
 
-- **PCD authoring:** Write `.pcd` files manually (`PC <name>`, explicit `fn ...`, fail-closed branches returning defined values, no hidden external state). `brik64 pcd generate` is **not** on the BRIK64 CLI v0.1.
-- **Monomers (core-first):** Only five direct numeric monomer calls are documented in the public v0.1 parser profile:
+Always report the exact exit code and verdict. Never invent or simulate a `PASS`.
+
+## 6. Write `.pcd`, select monomers, and reason about Polymers
+
+- **PCD authoring:** Write `.pcd` files manually (`PC <name>`, explicit `fn ...`, fail-closed branches returning defined values, no hidden external state). For a project audit, put them in `.brik/pcd/`. Only use commands listed by `brik64 help`.
+- **Monomers (core-first):** Only five direct numeric monomer calls are documented in the BRIK64 CLI v0.1.2 parser profile:
   - `MC_00.ADD8`
   - `MC_01.SUB8`
   - `MC_02.MUL8`
   - `MC_03.DIV8`
   - `MC_04.MOD8`
-  - **DESCONOCIDO:** The complete 128-name monomer catalog is not published on public docs (2026-11-29). Never invent `MC_05` or other identifiers; describe unlisted operations at the family level and mark the exact identifier **DESCONOCIDO**.
-- **Polymer composition (conceptual in v0.1):** The BRIK64 CLI v0.1 has **no** `brik64 polymerize` command. Reason conceptually using `Monomer -> PCD Blueprint -> Polymer -> Application/System topology` and EVA structure (sequential, conditional, parallel), while inspecting, pulling, verifying, and checking individual `.pcd` files in practice.
+  - **DESCONOCIDO:** The complete 128-name monomer catalog is not published on public docs (2026-11-29). Never invent `MC_05` or other identifiers.
+- **Polymer composition (conceptual):** There is no polymerize command. `brik64 blueprint` only writes a local repository blueprint. Reason conceptually with `Monomer -> PCD Blueprint -> Polymer -> Application/System topology` and EVA (sequential, conditional, parallel) while checking individual `.pcd` files.
 
 This public theory comes from **Digital Circuitality**, published on [Academia.edu](https://ub.academia.edu/CarlosPerez) and on Zenodo:
 
@@ -102,26 +152,29 @@ This public theory comes from **Digital Circuitality**, published on [Academia.e
 - [Digital Circuitality III: The Circuit of Coherence](https://doi.org/10.5281/zenodo.17448562)
 - [Digital Circuitality IV: The EVA Algebra](https://doi.org/10.5281/zenodo.17448596)
 
-See [references/pcd-monomers-polymers.md](references/pcd-monomers-polymers.md) for syntax examples, PCD File Standard v1.0 envelope rules, the monomer family table, reporting templates, failure propagation rules, and the Digital Circuitality references.
+See [references/pcd-monomers-polymers.md](references/pcd-monomers-polymers.md).
 
-## 6. Bundled read-only MCP server (`brik64 mcp`)
+## 7. MCP (`brik64 mcp`)
 
-The BRIK64 CLI v0.1 bundles a strictly read-only stdio JSON-RPC 2.0 MCP server (`brik64 mcp` / `brik64-logic-mcp`) with **only four tools**:
+Read-only JSON-RPC 2.0 MCP server over newline-delimited stdio. Tools (only these four): `search_logics`, `list_area`, `get_logic`, `import_logic` (never writes to disk).
 
-| Tool | Purpose |
-|---|---|
-| `search_logics` | Search catalog entries by keyword, domain, area, or status. |
-| `list_area` | Browse top-level domains or taxonomy subareas with status counts. |
-| `get_logic` | Retrieve metadata, inputs, outputs, and validation record for a logic ID. |
-| `import_logic` | Return SHA-256 verified `.pcd` content in the tool response (never writes to disk). |
+```bash
+brik64 mcp [--ref <tag|sha>] [--offline] [--source <dir>]
+```
 
-The broader conceptual resource wish-list in `https://docs.brik64.tech/integrations/mcp.md` is **not** implemented in the BRIK64 CLI v0.1 (**DESCONOCIDO**). See [references/cli-and-mcp.md](references/cli-and-mcp.md) for flags and environment variables.
+`--ref` default `bc57c0e` (`BRIK64_LOGIC_REF`). `--source` reads a local checkout (`BRIK64_LOGIC_SOURCE`). The wish-list in `https://docs.brik64.tech/integrations/mcp.md` is not implemented (**DESCONOCIDO**).
 
-## 7. Discipline skills
+## 8. Telemetry (`brik64 telemetry`)
 
-For domain-specific catalog status and workflows, load the matching discipline skill alongside `brik64`:
+Subcommands: `status`, `off`, `on`, `explain`. Flags: `--json`, `--help` / `-h`.
 
-- `brik64-science` — scientific workflows, reproducible-research methodology, and the 4 `DRAFT` laboratory logics.
-- `brik64-code` — software/CS workflows and the 5 `VALIDATED` data-structure logics.
-- `brik64-finance` — finance domain status (`29 PLANNED`, no `.pcd` implemented yet).
-- `brik64-engineering` — engineering domain status (empty catalog node as of 2026-11-29).
+Default policy: opt-out with a first-run TTY notice (stub transport in v0.1; no endpoint configured). In CI or non-TTY runs, nothing is sent unless that notice was already shown on a TTY. `DO_NOT_TRACK=1` or `BRIK64_TELEMETRY=0` disables telemetry immediately. `BRIK64_TELEMETRY_ENDPOINT` is optional and unset by default (stub, zero outbound traffic).
+
+Exit codes: `0` success, `2` usage error, `4` internal error.
+
+## 9. Discipline skills
+
+- `brik64-science` — laboratory logics and the reproducible-research package.
+- `brik64-code` — data-structure logics. Repository audits use **Audit a project** above.
+- `brik64-finance` — `29 PLANNED` finance slots, no `.pcd` yet.
+- `brik64-engineering` — empty `engineering` node as of 2026-11-29.
