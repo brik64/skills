@@ -8,6 +8,8 @@ description: BRIK64 discipline skill for software and computer-science workflows
 
 Read and follow `brik64` for install, docs, PCD, monomers, composition, CLI validation, the logic library, and MCP.
 
+To audit a repository, follow **Audit a project** in `brik64` (`brik64 version --json`, `brik64 init`, `brik64 blueprint . --mermaid --json`, author or import `.pcd` files under `.brik/pcd/`, `brik64 audit . --json`). Never invent a `PASS`.
+
 ## Computer-science catalog status (`brik64-logic` `main` `af2a36be`, 2026-11-29)
 
 - **Domain counts (`computer-science`):** `5 VALIDATED`, `0 DRAFT`, `52 PLANNED`.
@@ -44,6 +46,6 @@ brik64 logic verify ./logics/array_simple.pcd --id computer-science/data-structu
 brik64 check ./logics/array_simple.pcd --json
 ```
 
-Report the exact exit code and verdict (`0` PASS, `1` REJECT, `2` usage/input/missing or rejected key, `3` INCONCLUSIVE, `4` internal, `5` transport/network error).
+Report the exact exit code and verdict (`0` PASS, `1` REJECT, `2` usage/key/input, `3` INCONCLUSIVE, `4` internal, `5` transport).
 
 4. **When a needed CS logic is `PLANNED` or absent:** State explicitly that the catalog slot is **PLANNED** (or **DESCONOCIDO** if absent). If authoring a custom local `.pcd` circuit, follow the BRIK64 CLI v0.1.2 public syntax and five-monomer boundary in `brik64`, keep all bounds and fail-closed branches explicit, and keep the claim boundary clear (`Checked against rules R1-R9 (v0.1). This is not a proof of correctness.`).

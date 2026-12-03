@@ -70,13 +70,13 @@ brik64 logic verify ./logics/tare_net.pcd \
 
 Read `logs/version.json`. If `key_configured` is false, stop and tell the user to set `BRIK64_CHECK_KEY`. Do not invent a `PASS`.
 
-Default origin is `https://check.brik64.tech`. `--endpoint` overrides it for dev only.
+Default origin is `https://check.brik64.tech`. Override with `--endpoint <url>` or `BRIK64_CHECK_ORIGIN`. Set `BRIK64_CHECK_KEY` before a non-loopback origin.
 
 ```bash
 brik64 check ./logics/tare_net.pcd --json > logs/check_tare_net.json
 ```
 
-Report the exact exit code and verdict (`0` PASS, `1` REJECT, `2` usage/input/missing or rejected key, `3` INCONCLUSIVE, `4` internal, `5` transport/network error).
+Report the exact exit code and verdict (`0` PASS, `1` REJECT, `2` usage/key/input, `3` INCONCLUSIVE, `4` internal, `5` transport).
 
 ### Step 4: Write auditable reports
 

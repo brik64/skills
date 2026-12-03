@@ -1,141 +1,209 @@
-# BRIK64 CLI v0.1.2, Logic Library, Validation, and MCP Reference
+# BRIK64 CLI v0.1.2 reference
 
-Companion reference for `skills/brik64/SKILL.md`.
+Companion reference for `skills/brik64/SKILL.md`. Command lines and flags match `brik64 help`.
 
 ## Install, key, and update
 
 Linux/macOS:
 
 ```bash
-curl -fsSL https://dl.brik64.tech/install.sh | sh
+curl -fsSL https://dl.brik64.tech/install.sh | bash
 ```
 
 Windows:
 
 ```powershell
-irm https://dl.brik64.tech/install.ps1 | iex
+irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex
 ```
 
-Verify with `brik64 version --json`. The JSON shows `engine.kind` `"hosted"`, `origin`, and `key_configured`.
+Verify with `brik64 version --json` (`engine.kind` `"hosted"`, `origin`, `key_configured`).
 
 ```bash
 export BRIK64_CHECK_KEY=<key>
 ```
 
-Request a key at contact@brik64.tech, or set `key_env` / `invite_key` in `.brik/check-client.json`. Default origin is `https://check.brik64.tech`. Override with `BRIK64_CHECK_ORIGIN` or `--endpoint` (dev only).
+Request a key at contact@brik64.tech, or set `key_env` / `invite_key` in `.brik/check-client.json`. The key is a Bearer token and is never printed. Default origin is `https://check.brik64.tech`. Override with `--endpoint <url>` or `BRIK64_CHECK_ORIGIN`. An origin in `.brik/check-client.json` is used when those are unset.
 
 `--engine` and `BRIK64_ENGINE` were removed and exit 2.
 
-Update the CLI with `brik64 update` or `brik64 self-update`.
+```text
+brik64 update [--check] [--dry-run] [--no-update-check] [--json]
+brik64 self-update [--check] [--dry-run] [--no-update-check] [--json]
+```
+
+`self-update` is an alias of `update`. SHA-256 is verified before applying a release. Disable with `--no-update-check`, `BRIK64_NO_UPDATE=1`, or `update_check: false` in `config.json`. Exit codes: `0` up to date / checked / dry-run ok, `1` integrity failure, `2` usage error, `3` network/auth error, `4` internal. Today `@brik64/cli` is installed from `install.sh` / `install.ps1`. No public npm package or release binaries are published yet.
 
 Source: [brik64/brik64](https://github.com/brik64/brik64#readme). Docs: [https://docs.brik64.tech](https://docs.brik64.tech).
 
 ## Commands
 
-BRIK64 CLI v0.1.2 commands:
+```text
+brik64 <command> [args] [flags]
 
-1. `brik64 check <file.pcd> [--json] [--map <dir>] [--no-map] [--quiet] [--endpoint <url>]`
-2. `brik64 logic <list|show|search|import|pull|cache|verify|update>`
-3. `brik64 mcp`
-4. `brik64 telemetry <status|off|on|explain>`
-5. `brik64 update` / `brik64 self-update`
-6. `brik64 version` / `--version`
-7. `brik64 help [command]`
+check <file.pcd>       Check a PCD file on the hosted engine
+init                   Create the local .brik project layout
+audit [path]           Check every .pcd file on the hosted engine
+blueprint [path]       Write a local blueprint of the repository
+logic <subcommand>     Browse, search, import, and verify brik64-logic records
+mcp                    Start the read-only stdio MCP server
+telemetry <subcommand> Show or change anonymous telemetry
+update                 Check for a newer CLI release (self-update is an alias)
+version                Show the CLI version and hosted engine
+help [command]         Show help for a command
+```
+
+Global flags: `--json`, `--quiet` / `-q`, `--no-banner`, `--no-color` (honors `NO_COLOR`), `--no-update-check`, `--version` / `-v`, `--help` / `-h`.
 
 Only use commands listed by `brik64 help`. If a command is absent from `brik64 help`, do not run it.
 
-## Documentation
+## `check`
 
-Use [https://docs.brik64.tech](https://docs.brik64.tech). Only use commands listed by `brik64 help`. If a command or flag is absent from `brik64 help`, write **DESCONOCIDO** and stop.
-
-## Logic library (`brik64 logic`) commands and cache
-
-### Pinning and auth
-
-- Default CLI `--ref`: `bc57c0e` (`bc57c0e9cf9749bf4d3f3bcc59dacd425748e485`).
-- `brik64-logic` `main` (2026-11-29): `af2a36be` (`af2a36be02bbc924b18b9ccdb0e4f1f2eaa02703`).
-- Prefer `--source <dir>` (local checkout) or explicit `--ref <recorded-ref>`.
-- GitHub token resolution when a token is present: `GITHUB_TOKEN` -> `GH_TOKEN` -> `gh auth token`.
-- Catalog: [brik64/brik64-logic](https://github.com/brik64/brik64-logic#readme).
-
-### Common commands
-
-```bash
-# Preview pull without writing files
-brik64 logic pull <logic-id> --dest ./logics --ref <recorded-ref> --dry-run
-
-# Import / pull with SHA-256 verification
-brik64 logic import <logic-id> --dest ./logics --ref <recorded-ref> --json
-
-# Import and run hosted check (requires BRIK64_CHECK_KEY)
-brik64 logic import <logic-id> --dest ./logics --ref <recorded-ref> --check --json
-
-# Overwrite differing destination bytes only when intentional
-brik64 logic import <logic-id> --dest ./logics --ref <recorded-ref> --force
-
-# Verify a local file or cached ID against pinned catalog SHA-256
-brik64 logic verify ./logics/<file>.pcd --id <logic-id> --ref <recorded-ref> --json
-brik64 logic verify <logic-id> --offline --ref <recorded-ref>
+```text
+check <file.pcd> [--json] [--map <dir>] [--no-map] [--quiet] [--endpoint <url>]
 ```
 
-`import` / `pull` accept `--dest`, `--check`, `--dry-run`, `--force` / `--yes`, `--json`, and `--ref`.
+Hosted engine. Default origin `https://check.brik64.tech`. Set `BRIK64_CHECK_KEY` before a non-loopback origin. Loopback origins (`127.0.0.1`, `localhost`, `::1`) are for the local contract stub and may run without a key. This client does not evaluate rules and does not generate code.
 
-### Cache and catalog metadata refresh
-
-Remote fetches cache under `$BRIK64_CACHE_DIR/logic/<ref>`, `$XDG_CACHE_HOME/brik64/logic/<ref>`, or `~/.cache/brik64/logic/<ref>` (default `50 MiB` cap, configurable via `BRIK64_CACHE_MAX_BYTES`).
+Exit codes: `0` PASS, `1` REJECT, `2` usage/key/input, `3` INCONCLUSIVE, `4` internal, `5` transport.
 
 ```bash
+brik64 check order_gate.pcd --json
+```
+
+## `init`
+
+```text
+init [--profile startup|enterprise] [--structure modular|flat] [--force] [--json]
+```
+
+Local only. Does not call the network. Writes `.brik/config.json`, `.brik/pcd/README.md`, and `.brik/.gitignore`. Leaves an existing `.brik/check-client.json` in place. Refuses to replace an existing `.brik/config.json` unless `--force` (exit `1`). Default profile `startup`. Default structure `modular`.
+
+```bash
+brik64 init
+brik64 init --profile enterprise --structure flat --force
+```
+
+## `blueprint`
+
+```text
+blueprint [path] [--out brik64-blueprint] [--mermaid] [--json]
+```
+
+Walks a repository on disk. Does not call the network, does not read `BRIK64_CHECK_KEY`, and does not upload source. Default path is `.`. Default output directory is `brik64-blueprint`.
+
+Writes `BRIK64_BLUEPRINT_PLAN.md`, `blueprint-report.json`, `operation-coverage.json`, and `pcd-inventory.csv`. `--mermaid` also writes `architecture-map.mmd`. `mode` is `pcd_ready` when at least one `.pcd` file is found, otherwise `inspection_draft`.
+
+```bash
+brik64 blueprint . --mermaid
+brik64 blueprint . --out brik64-blueprint --json
+```
+
+## `audit`
+
+```text
+audit [path] [--out .brik/audit] [--json] [--endpoint <url>] [--no-map] [--fail-on reject|inconclusive]
+```
+
+Checks every `.pcd` file through the hosted engine. Default origin `https://check.brik64.tech`. Source code is never uploaded. Only `.pcd` files are sent.
+
+A missing key on a non-loopback origin exits `2` with `CHK_KEY_REQUIRED` and does not walk the tree. HTTP 401 and 403 exit `2` with `CHK_KEY_INVALID`.
+
+Writes `<out>/blueprint/`, `<out>/audit-report.json`, and `<out>/BRIK64_AUDIT_REPORT.md` (default `.brik/audit/audit-report.json` and `.brik/audit/BRIK64_AUDIT_REPORT.md`).
+
+Exit codes: `0` PASS (or nothing to check), `1` REJECT, `2` usage/key/input, `3` INCONCLUSIVE, `5` transport. Default policy exits `1` on REJECT and `3` on INCONCLUSIVE. `--fail-on reject` exits `0` when the only verdicts are INCONCLUSIVE. `--fail-on inconclusive` keeps exit `3` for those verdicts.
+
+```bash
+brik64 audit . --json
+```
+
+Project workflow: [skills/brik64/SKILL.md](../SKILL.md) section **Audit a project**.
+
+## `version`
+
+```text
+brik64 version [--json]
+brik64 --version
+```
+
+Prints the installed `@brik64/cli` version, the resolved hosted engine origin, and whether a check key is configured. `--json` includes `engine.kind` `"hosted"`, `origin`, and `key_configured`. Decorative output is omitted when stdout is not a TTY.
+
+## `logic`
+
+```text
+brik64 logic <subcommand> [args] [flags]
+
+list [node-id]
+show <logic-id>
+search <query>
+import <logic-id>
+pull <logic-id>              alias of import
+cache <status|path|clear>
+verify <file.pcd|logic-id>
+update
+```
+
+Common flags: `--ref <tag|sha>` (default `bc57c0e`), `--offline`, `--source <dir>`, `--json`, `--help` / `-h`.
+
+Search flags: `--area <node-id>`, `--domain <domain>`, `--status <status>` (`VALIDATED`, `DRAFT`, or `PLANNED`), `--limit <n>`.
+
+Import / pull flags: `--dest <dir>` (default `.`), `--check`, `--dry-run`, `--force` / `--yes`.
+
+Cache / verify / update flags: `--all`, `--dry-run`, `--id <logic-id>`.
+
+Exit codes: `0` success, `1` not found / planned / digest mismatch, `2` usage error, `3` offline / auth / fetch error, `4` internal.
+
+`brik64-logic` `main` on 2026-11-29 is `af2a36be` (`af2a36be02bbc924b18b9ccdb0e4f1f2eaa02703`). Do not assume it equals the CLI default `--ref`. Catalog: [brik64/brik64-logic](https://github.com/brik64/brik64-logic#readme).
+
+```bash
+brik64 logic list
+brik64 logic search mass --area science/laboratory --json
+brik64 logic pull science/laboratory/tare_net --dest ./logics
+brik64 logic verify ./logics/tare_net.pcd --id science/laboratory/tare_net
 brik64 logic cache status
-brik64 logic cache path
 brik64 logic cache clear --dry-run
-brik64 logic cache clear
-brik64 logic update --ref <recorded-ref> --dry-run
-brik64 logic update --ref <recorded-ref> --json
+brik64 logic update --dry-run
 ```
 
-`brik64 logic update` refreshes cached catalog metadata for a ref; it does not update the CLI itself. CLI updates are `brik64 update` / `brik64 self-update`.
+`brik64 logic update` refreshes cached catalog metadata for the pinned ref. It does not update the CLI.
 
-## Validation (`brik64 check`)
+## `mcp`
 
-Before checking, run `brik64 version --json`. If `key_configured` is false, stop and tell the user to set `BRIK64_CHECK_KEY`. Never invent or simulate a `PASS`.
-
-```bash
-brik64 check path/to/file.pcd --json
-```
-
-Flags: `--json`, `--map <dir>`, `--no-map`, `--quiet`, `--endpoint <url>` (dev only).
-
-| Exit code | Meaning |
-|---|---|
-| `0` | `PASS` |
-| `1` | `REJECT` |
-| `2` | usage, input, or missing/rejected key (`CHK_KEY_REQUIRED`, `CHK_KEY_INVALID`) |
-| `3` | `INCONCLUSIVE` |
-| `4` | internal |
-| `5` | transport/network error |
-
-Always report the exact exit code, verdict, and receipt `request_id` when present.
-
-## Bundled MCP server (`brik64 mcp`)
-
-Strictly read-only stdio JSON-RPC 2.0 server for brik64-logic. Never writes files to disk; suppresses banners, ANSI color, and passive notices so `stdout` carries only newline-delimited JSON-RPC messages.
-
-```bash
+```text
 brik64 mcp [--ref <tag|sha>] [--offline] [--source <dir>]
+brik64-logic-mcp [--ref <tag|sha>] [--offline] [--source <dir>]
 ```
 
-| Flag | Environment variable | Behavior |
+Read-only JSON-RPC 2.0 over newline-delimited stdio. Tools: `search_logics`, `list_area`, `get_logic`, `import_logic` (never writes to disk).
+
+| Flag | Environment | Behavior |
 |---|---|---|
-| `--ref <tag\|sha>` | `BRIK64_LOGIC_REF` | Pinned `brik64/brik64-logic` ref (CLI default `bc57c0e9cf9749bf4d3f3bcc59dacd425748e485`; prefer explicit recorded ref or `--source`). |
-| `--offline` | — | Serve strictly from local cache; fail on cache miss. |
-| `--source <dir>` | `BRIK64_LOGIC_SOURCE` | Read directly from a local `brik64-logic` checkout (no network or GitHub token required). |
-| `--help`, `-h` | — | Print help text and exit `0`. |
+| `--ref <tag\|sha>` | `BRIK64_LOGIC_REF` | Pinned ref. Default `bc57c0e`. |
+| `--offline` | — | Serve from local cache; fail if missing. |
+| `--source <dir>` | `BRIK64_LOGIC_SOURCE` | Read a local `brik64-logic` directory. |
+| `--help`, `-h` | — | Help, exit `0`. |
 
-Implemented tools (only these four): `search_logics`, `list_area`, `get_logic`, `import_logic`.
+Items on `https://docs.brik64.tech/integrations/mcp.md` beyond these four tools are not implemented (**DESCONOCIDO**).
 
-Conceptual wish-list items listed on `https://docs.brik64.tech/integrations/mcp.md` (CLI command contract, PCD authoring rules, monomer vocabulary guidance, EVA composition rules, managed-section markers, update policy, evidence status vocabulary) are **not implemented** in BRIK64 CLI v0.1.2 (**DESCONOCIDO**).
+## `telemetry`
 
-## Public documentation links
+```text
+brik64 telemetry <status|off|on|explain> [--json]
+```
+
+Default policy: opt-out with a first-run TTY notice (stub transport in v0.1; no endpoint configured). In CI or non-TTY runs, nothing is sent unless that notice was already shown on a TTY.
+
+`DO_NOT_TRACK=1` or `BRIK64_TELEMETRY=0` disables telemetry immediately. `BRIK64_TELEMETRY_ENDPOINT=<https-url>` is optional and unset by default (stub, zero outbound traffic).
+
+Exit codes: `0` success, `2` usage error, `4` internal error.
+
+```bash
+brik64 telemetry status
+brik64 telemetry status --json
+brik64 telemetry off
+brik64 telemetry explain
+```
+
+## Documentation links
 
 - Docs: https://docs.brik64.tech
 - Install: https://docs.brik64.tech/cli-v01/install.md
@@ -144,8 +212,6 @@ Conceptual wish-list items listed on `https://docs.brik64.tech/integrations/mcp.
 - Exit codes: https://docs.brik64.tech/cli-v01/exit-codes.md
 - Logic library: https://docs.brik64.tech/cli-v01/logic-library.md
 - MCP: https://docs.brik64.tech/cli-v01/mcp.md
-- Conceptual MCP overview: https://docs.brik64.tech/integrations/mcp.md
-- Current availability: https://docs.brik64.tech/current-availability.md
 - CLI repo: https://github.com/brik64/brik64#readme
 - Logic repo: https://github.com/brik64/brik64-logic#readme
 - Skills repo: https://github.com/brik64/skills#readme
