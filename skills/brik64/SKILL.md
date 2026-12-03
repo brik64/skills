@@ -54,15 +54,15 @@ brik64 version --json
 brik64 help
 ```
 
-`brik64 --version` prints `brik64 0.1.3 (engine: hosted https://check.brik64.tech) key: preview (v0.1.3)` (or `key: set` / `key: missing`). `brik64 version --json` reports the installed version, `engine.kind` `"hosted"`, `origin`, `engine.key_configured`, and `engine.key_source` (`env` | `config` | `preview` | `none`). When the preview key is active, `engine.preview_key` is `public-preview-v013`.
+`brik64 --version` prints `brik64 0.1.3 (engine: hosted https://check.brik64.tech) key: built-in (v0.1.3)` (or `key: set` / `key: missing`). `brik64 version --json` reports the installed version, `engine.kind` `"hosted"`, `origin`, `engine.key_configured`, and `engine.key_source` (`env` | `config` | `builtin` | `none`). When the built-in key is active, `engine.builtin_key` is `public-v013`.
 
-Official v0.1.3 builds embed that public preview key, so `check` and `audit` work on `https://check.brik64.tech` with no setup. The preview key is sent only to that origin and is never printed. `BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, overrides it. Request your own key at contact@brik64.tech (https://brik64.tech/contact). A configured key is a Bearer token and is never printed.
+Official v0.1.3 builds embed that built-in key, so `check` and `audit` work on `https://check.brik64.tech` with no setup. The built-in key is sent only to that origin and is never printed. `BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, overrides it. Request your own key at brik64.tech/contact?intent=access or contact@brik64.tech (https://brik64.tech/contact?intent=access). A configured key is a Bearer token and is never printed.
 
 ```bash
 export BRIK64_CHECK_KEY=<key>
 ```
 
-Stop and ask for a key only if `engine.key_source` is `none`; otherwise continue. If the preview key is rejected, the CLI exits `2` with `CHK_KEY_INVALID`: "The built-in v0.1.3 preview key was rejected. It has probably been revoked." Run `brik64 update`, see https://brik64.tech/cli, or export `BRIK64_CHECK_KEY`.
+Stop and ask for a key only if `engine.key_source` is `none`; otherwise continue. If the built-in key is rejected, the CLI exits `2` with `CHK_KEY_INVALID`: "The built-in v0.1.3 key was rejected. It has probably been revoked." Run `brik64 update`, see https://brik64.tech/cli, or export `BRIK64_CHECK_KEY`.
 
 Default origin is `https://check.brik64.tech`. Override with `--endpoint <url>` or `BRIK64_CHECK_ORIGIN`. An origin in `.brik/check-client.json` is used when those are unset. Loopback origins (`127.0.0.1`, `localhost`, `::1`) are for the local contract stub and may run without a key. This client does not evaluate rules and does not generate code.
 

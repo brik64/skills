@@ -36,7 +36,7 @@ The following skill group is planned only — no folder or `SKILL.md` file exist
 - **BRIK64 Agent Skills (this repository):** [https://github.com/brik64/skills#readme](https://github.com/brik64/skills#readme)
 - **Documentation:** [https://docs.brik64.tech](https://docs.brik64.tech)
 
-Install (Linux/macOS): `curl -fsSL https://dl.brik64.tech/install.sh | bash`. Windows: `irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex`. Official v0.1.3 builds include a public preview key, so `check` and `audit` work with no setup; `BRIK64_CHECK_KEY` overrides it. Verify with `brik64 version --json` and continue unless `engine.key_source` is `none`.
+Install (Linux/macOS): `curl -fsSL https://dl.brik64.tech/install.sh | bash`. Windows: `irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex`. Official v0.1.3 builds include a built-in key, so `check` and `audit` work with no setup; `BRIK64_CHECK_KEY` overrides it. Verify with `brik64 version --json` and continue unless `engine.key_source` is `none`.
 
 For the five skills above, the BRIK64 CLI v0.1.3 command surface is `check`, `init`, `audit`, `blueprint`, `logic`, `mcp`, `telemetry`, `update`, `version`, and `help`.
 
@@ -66,7 +66,7 @@ skills/
 
 ## Changelog
 
-0.1.3 — Built-in public preview key: check and audit work without setup; BRIK64_CHECK_KEY overrides it.
+0.1.3 — Built-in key: check and audit work without setup; BRIK64_CHECK_KEY overrides it.
 
 0.1.2 — Add `brik64 init`, `brik64 audit`, `brik64 blueprint`. Hosted engine by default with `BRIK64_CHECK_KEY`. Removed local engine.
 
