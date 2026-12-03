@@ -1,0 +1,40 @@
+---
+name: brik64-finance
+description: BRIK64 discipline skill for finance, accounting, foreign exchange, interest, taxation, and wallet-accounting workflows, documenting that brik64-logic main af2a36be has 29 PLANNED finance slots and 0 implemented .pcd files as of 2026-11-29. Use for finance domain inquiries with BRIK64.
+---
+
+# BRIK64 Finance Discipline Skill
+
+Read and follow `brik64` for install, docs, PCD, monomers, composition, CLI validation, the logic library, and MCP.
+
+## Finance catalog status (`brik64-logic` `main` `af2a36be`, 2026-11-29)
+
+- **Domain counts (`finance`):** `0 VALIDATED`, `0 DRAFT`, `29 PLANNED`.
+- **No `.pcd` files are implemented in `finance` today.** Every finance entry in the catalog is `PLANNED` and cannot be imported (`brik64 logic import` / `pull` refuses `PLANNED` entries with exit `1`).
+- Examples of real `PLANNED` catalog IDs (catalog slots only — **not** importable as `.pcd` today):
+  - `finance/accounting-and-ledgers/double-entry-and-valuation/journal_balance`
+  - `finance/accounting-and-ledgers/double-entry-and-valuation/trial_balance`
+  - `finance/foreign-exchange/rates-and-conversion/convert_cents_q`
+  - `finance/interest-and-time-value/interest-and-amortization/simple_cents`
+  - `finance/interest-and-time-value/interest-and-amortization/npv_cents`
+  - `finance/taxation/sales-and-income-tax/vat_exclusive_cents`
+  - `finance/wallet-accounting/balances-and-limits/balance_nonneg`
+- Do **not** invent logic IDs, `.pcd` bodies, or import/check results for `PLANNED` entries.
+
+## Discipline workflow
+
+1. **Inspect the live pinned catalog** instead of assuming availability (always use `--source <dir>` or an explicit recorded `--ref <sha>`):
+
+```bash
+brik64 logic list finance --ref <recorded-ref>
+brik64 logic search cents --area finance --ref <recorded-ref>
+brik64 logic show finance/accounting-and-ledgers/double-entry-and-valuation/journal_balance --ref <recorded-ref> --json
+```
+
+2. **Report `PLANNED` status honestly:** If the requested finance logic is `PLANNED`, state clearly that it is a `PLANNED` catalog slot with no `.pcd` implementation on `brik64-logic` `main` (`af2a36be`, 2026-11-29) and stop before attempting `import`/`pull` as if it existed.
+
+3. **If a local `.pcd` circuit is needed today:** Author it manually following `brik64`:
+   - Use bounded integer/minor-unit (e.g., cents) representations with explicit range and fail-closed guards (zero, negative, or overflow bounds return an explicit reject value).
+   - Restrict direct monomer calls to the five documented v0.1 numeric calls (`MC_00.ADD8` … `MC_04.MOD8`); mark any other monomer identifier **DESCONOCIDO**.
+   - Run `brik64 check` only if an HTTP check origin or configured local engine adapter is available; otherwise stop and report `check not run`.
+   - Keep the claim boundary explicit: `Checked against rules R1-R9 (v0.1). This is not a proof of correctness.`
