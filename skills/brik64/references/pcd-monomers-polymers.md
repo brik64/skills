@@ -9,7 +9,7 @@ PCD (**Program Circuit Description**) is a circuit blueprint for bounded logic, 
 1. Restate the requirement in bounded behavioral form.
 2. Declare explicit inputs and output values.
 3. Specify fail-closed branches first (invalid, out-of-range, or zero/negative inputs block).
-4. Write the `.pcd` file manually and review every branch. For a project audit, save it under `.brik/pcd/` (`brik64 init` creates that directory). Only use commands listed by `brik64 help`.
+4. Write the `.pcd` file manually and review every branch. For the legacy structural diagnostic, save it under `.brik/pcd/` (`brik64 init` creates that directory). A project audit follows **Audit a project (validate-first)** in `SKILL.md`. Only use commands listed by `brik64 help`.
 5. End every circuit with a concrete `OUTPUT (...)` statement; without it the hosted engine returns REJECT `pcd_missing_output` (CLI v0.1.4). Use standard arithmetic operators (`+`, `-`, `*`) in checkable `.pcd` files.
 
 Public tutorial example (`order_risk`):
@@ -127,7 +127,7 @@ Monomer -> PCD Blueprint -> Polymer -> Application/System topology
 | Polymer | A composed logic unit built from one or more PCD candidates and their dependencies. |
 | Application/System topology | Larger graph of Polymers, artifacts, and integration boundaries. |
 
-**BRIK64 CLI v0.1.4 boundary:** There is no polymerize command. `brik64 blueprint [path] [--out brik64-blueprint] [--mermaid] [--json]` writes a local repository blueprint and does not upload source. Practical work inspects, imports, verifies, and checks individual `.pcd` files with `brik64 check` or `brik64 audit`. Only use commands listed by `brik64 help`.
+**BRIK64 CLI v0.1.4 boundary:** There is no polymerize command. `brik64 blueprint [path] [--out brik64-blueprint] [--mermaid] [--json]` writes a local inventory and does not upload source. A repository audit follows **Audit a project (validate-first)** in `SKILL.md`. `brik64 check` and `brik64 audit` are the legacy structural diagnostic of individual `.pcd` files. Only use commands listed by `brik64 help`.
 
 ### Failure propagation and review rules
 

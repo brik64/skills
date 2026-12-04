@@ -8,6 +8,8 @@ description: BRIK64 discipline skill for scientific and laboratory workflows and
 
 Read and follow `brik64` for install, docs, PCD, monomers, composition, CLI validation, the logic library, and MCP.
 
+To audit a repository, follow **Audit a project (validate-first)** in `brik64` (`brik64 validate --suite <suite.json> --lang <user language> --json`). Do not replace that report with `brik64 init`, `brik64 blueprint`, `brik64 audit`, or `brik64 check`. A check or audit PASS is never a validation PASS. The hosted `brik64 check` later in this skill is a legacy structural diagnostic of a catalog `.pcd`, not that audit.
+
 ## Science catalog status (`brik64-logic` `main` `af2a36be`, 2026-11-29)
 
 - **Domain counts (`science`):** `4 DRAFT`, `0 VALIDATED`, `4 PLANNED`.
@@ -68,7 +70,7 @@ brik64 logic verify ./logics/tare_net.pcd \
 
 ### Step 3: Run hosted `brik64 check`
 
-Read `logs/version.json`. Stop and ask for a key only if `engine.key_source` is `none`; otherwise continue. Do not invent a `PASS`.
+Read `logs/version.json`. Stop unless `version` is `0.1.4` or newer per the release manifest and `engine.key_source` is not `none`. Do not invent a `PASS`.
 
 Default origin is `https://check.brik64.tech`. Override with `--endpoint <url>` or `BRIK64_CHECK_ORIGIN`.
 

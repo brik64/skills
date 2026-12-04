@@ -8,6 +8,8 @@ description: BRIK64 discipline skill for finance, accounting, foreign exchange, 
 
 Read and follow `brik64` for install, docs, PCD, monomers, composition, CLI validation, the logic library, and MCP.
 
+To audit a repository, follow **Audit a project (validate-first)** in `brik64` (`brik64 validate --suite <suite.json> --lang <user language> --json`). Do not replace that report with `brik64 init`, `brik64 blueprint`, `brik64 audit`, or `brik64 check`. A check or audit PASS is never a validation PASS.
+
 ## Finance catalog status (`brik64-logic` `main` `af2a36be`, 2026-11-29)
 
 - **Domain counts (`finance`):** `0 VALIDATED`, `0 DRAFT`, `29 PLANNED`.
@@ -37,5 +39,5 @@ brik64 logic show finance/accounting-and-ledgers/double-entry-and-valuation/jour
 3. **If a local `.pcd` circuit is needed today:** Author it manually following `brik64`:
    - Use bounded integer/minor-unit (e.g., cents) representations with explicit range and fail-closed guards (zero, negative, or overflow bounds return an explicit reject value).
    - Use standard arithmetic operators (`+`, `-`, `*`) in checkable `.pcd` files. Monomer identifiers such as `MC_00.ADD8` are catalog names; the hosted engine does not execute direct monomer calls yet and returns REJECT `pcd_unsupported_construct`. Mark any other monomer identifier **DESCONOCIDO**. End every circuit with a concrete `OUTPUT (...)` statement; without it the hosted engine returns REJECT `pcd_missing_output` (CLI v0.1.4).
-   - Run `brik64 version --json`. Stop and ask for a key only if `engine.key_source` is `none`; otherwise continue. Then run `brik64 check <file.pcd> --json` and report the exact exit code and verdict (`0` PASS, `1` REJECT, `2` usage/key/input, `3` INCONCLUSIVE, `4` internal, `5` transport). Never invent a `PASS`. A repository audit follows **Audit a project** in `brik64`.
+   - Run `brik64 version --json`. Stop unless `version` is `0.1.4` or newer per the release manifest and `engine.key_source` is not `none`. Then run `brik64 check <file.pcd> --json` and report the exact exit code and verdict (`0` PASS, `1` REJECT, `2` usage/key/input, `3` INCONCLUSIVE, `4` internal, `5` transport). Never invent a `PASS`. To audit a repository, follow **Audit a project (validate-first)** in `brik64`.
    - Keep the claim boundary explicit: `Checked against rules R1-R9 (v0.1). This is not a proof of correctness.`

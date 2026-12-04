@@ -8,7 +8,7 @@ description: BRIK64 discipline skill for software and computer-science workflows
 
 Read and follow `brik64` for install, docs, PCD, monomers, composition, CLI validation, the logic library, and MCP.
 
-To audit a repository, follow **Audit a project** in `brik64` (`brik64 version --json`, `brik64 init`, `brik64 blueprint . --mermaid --json`, author or import `.pcd` files under `.brik/pcd/`, `brik64 audit . --json`). Never invent a `PASS`.
+To audit a repository, follow **Audit a project (validate-first)** in `brik64` (`brik64 validate --suite <suite.json> --lang <user language> --json`). `brik64 init` and `brik64 blueprint` are inventory. `brik64 audit` and `brik64 check` are legacy structural diagnostic only. A check or audit PASS is never a validation PASS. Never invent a `PASS`.
 
 ## Computer-science catalog status (`brik64-logic` `main` `af2a36be`, 2026-11-29)
 
@@ -40,7 +40,7 @@ brik64 logic pull computer-science/data-structures/arrays/array_simple --dest ./
 brik64 logic verify ./logics/array_simple.pcd --id computer-science/data-structures/arrays/array_simple --ref <recorded-ref> --json
 ```
 
-3. **Run hosted `brik64 check`:** Run `brik64 version --json`. Stop and ask for a key only if `engine.key_source` is `none`; otherwise continue. Never invent a `PASS`.
+3. **Run hosted `brik64 check`:** Run `brik64 version --json`. Stop unless `version` is `0.1.4` or newer per the release manifest and `engine.key_source` is not `none`. Never invent a `PASS`.
 
 ```bash
 brik64 check ./logics/array_simple.pcd --json
