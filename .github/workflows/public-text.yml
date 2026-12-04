@@ -1,0 +1,31 @@
+name: Public text
+
+# Read-only. Runs without BRIK64_RELEASE_TRAIN_ENABLED because it changes nothing.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-text
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Banned-string scan
+        run: node scripts/check-public-text.mjs
