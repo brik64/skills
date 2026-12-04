@@ -43,6 +43,7 @@ Source: [brik64/brik64](https://github.com/brik64/brik64#readme). Docs: [https:/
 brik64 <command> [args] [flags]
 
 check <file.pcd>       Check a PCD file on the hosted engine
+validate <case.pcd>|--suite  Validate logic against an independent expectation (hosted)
 init                   Create the local .brik project layout
 audit [path]           Check every .pcd file on the hosted engine
 blueprint [path]       Write a local blueprint of the repository
@@ -70,6 +71,24 @@ Exit codes: `0` PASS, `1` REJECT, `2` usage/key/input, `3` INCONCLUSIVE, `4` int
 
 ```bash
 brik64 check order_gate.pcd --json
+```
+
+## `validate`
+
+```text
+validate <case.pcd> --expect <int> [--json] [--endpoint <url>]
+validate --suite <suite.json> [--out <dir>] [--lang es|en] [--root <dir>] [--json] [--force]
+```
+
+Hosted, same key and quotas as `check`. One closed integer PCD (at most 4 KiB) plus one expected integer from an approved rule per case. No expectation means INCONCLUSIVE `expected_result_required`. The CLI re-verifies each receipt (PCD SHA-256, expected value) and never upgrades a result to PASS.
+
+Suite mode writes `BLUEPRINT.md`, `blueprint.json` (schema 2.2.0, BCP 47 `locale`), `logic-current.mmd`, `logic-proposed.mmd`, `handoff.json`, `receipts.json` and `cases/*.pcd` to `--out` (default `brik64-validation`). Language comes from `--lang` or `suite.locale`, never guessed. Listed sources are hashed before and after (`source_unchanged`); a stale `sources[].sha256` stops the run. `--out` must not contain audited sources; a non-empty `--out` needs `--force`.
+
+Exit codes: `0` PASS, `1` REJECT, `2` usage/key/input, `3` INCONCLUSIVE, `4` internal, `5` transport.
+
+```bash
+brik64 validate refund_1001.pcd --expect 0 --json
+brik64 validate --suite brik64/refund-suite.json --lang es
 ```
 
 ## `init`

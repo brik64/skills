@@ -1,7 +1,7 @@
 ---
 name: brik64
 version: 0.1.4
-description: General BRIK64 system skill covering BRIK64 CLI v0.1.4 installation, hosted check, project audit (init, blueprint, audit), docs.brik64.tech, .pcd authoring, monomer selection, conceptual Polymer/EVA composition, the brik64/brik64-logic catalog, and the read-only brik64 mcp server. Use for any BRIK64 CLI, PCD, logic library, audit, or MCP task.
+description: General BRIK64 system skill covering BRIK64 CLI v0.1.4 installation, hosted check, read-only logic validation with a Logic Blueprint report (validate), project audit (init, blueprint, audit), docs.brik64.tech, .pcd authoring, monomer selection, conceptual Polymer/EVA composition, the brik64/brik64-logic catalog, and the read-only brik64 mcp server. Use for any BRIK64 CLI, PCD, logic library, audit, or MCP task.
 ---
 
 # BRIK64 General Skill (BRIK64 CLI v0.1.4)
@@ -13,15 +13,16 @@ This is the core skill for BRIK64. Discipline skills (`brik64-science`, `brik64-
 BRIK64 CLI v0.1.4 commands (no others):
 
 1. `brik64 check <file.pcd> [--json] [--map <dir>] [--no-map] [--quiet] [--endpoint <url>]`
-2. `brik64 init [--profile startup|enterprise] [--structure modular|flat] [--force] [--json]`
-3. `brik64 audit [path] [--out .brik/audit] [--json] [--endpoint <url>] [--no-map] [--fail-on reject|inconclusive]`
-4. `brik64 blueprint [path] [--out brik64-blueprint] [--mermaid] [--json]`
-5. `brik64 logic <list|show|search|import|pull|cache|verify|update>`
-6. `brik64 mcp [--ref <tag|sha>] [--offline] [--source <dir>]` (binary `brik64-logic-mcp` accepts the same flags)
-7. `brik64 telemetry <status|off|on|explain>`
-8. `brik64 update` / `brik64 self-update` `[--check] [--dry-run] [--no-update-check] [--json]`
-9. `brik64 version [--json]` / `brik64 --version`
-10. `brik64 help [command]`
+2. `brik64 validate <case.pcd> --expect <int> [--json]` / `brik64 validate --suite <suite.json> --lang es|en [--out brik64-validation] [--root <dir>] [--json] [--force]`
+3. `brik64 init [--profile startup|enterprise] [--structure modular|flat] [--force] [--json]`
+4. `brik64 audit [path] [--out .brik/audit] [--json] [--endpoint <url>] [--no-map] [--fail-on reject|inconclusive]`
+5. `brik64 blueprint [path] [--out brik64-blueprint] [--mermaid] [--json]`
+6. `brik64 logic <list|show|search|import|pull|cache|verify|update>`
+7. `brik64 mcp [--ref <tag|sha>] [--offline] [--source <dir>]` (binary `brik64-logic-mcp` accepts the same flags)
+8. `brik64 telemetry <status|off|on|explain>`
+9. `brik64 update` / `brik64 self-update` `[--check] [--dry-run] [--no-update-check] [--json]`
+10. `brik64 version [--json]` / `brik64 --version`
+11. `brik64 help [command]`
 
 Global flags: `--json`, `--quiet` / `-q`, `--no-banner`, `--no-color` (also `NO_COLOR`), `--no-update-check`, `--version` / `-v`, `--help` / `-h`.
 
@@ -70,7 +71,29 @@ Default origin is `https://check.brik64.tech`. Override with `--endpoint <url>` 
 
 Docs and source: [https://docs.brik64.tech](https://docs.brik64.tech) · [brik64/brik64](https://github.com/brik64/brik64#readme). Flag detail: [references/cli-and-mcp.md](references/cli-and-mcp.md).
 
-## 2. Audit a project
+## 2. Validate logic against an approved rule (`brik64 validate`)
+
+Use this when the user asks to check whether their code does what a business rule says, and wants a report (Logic Blueprint). It is read-only for the user's code.
+
+1. **Read only.** Read the relevant source. Never edit, stage, fix, generate into, or execute the user's source tree, even when a discrepancy is obvious.
+2. **Independent rule.** Find a business rule or expected cases approved independently of the implementation (policy, ticket, spec, owner statement). Record its ID, exact text and origin. If there is none, the cases have no expected value and the result is INCONCLUSIVE `expected_result_required`. Never copy the code's current behaviour into expected results.
+3. **Extract what the code does.** Identify the decision, its input domain and boundaries, every branch and output, with exact `file:line` references. Write a closed integer PCD template of the **current** behaviour, not the desired one. If a section cannot be translated faithfully, mark it unsupported and stop rather than invent it.
+4. **Write the suite** (`brik64.validation_suite` v1, format in https://docs.brik64.tech/cli-v01/validate.md): `sources` (relative paths, optional `sha256`), `rule`, `outcomes`, `actual.template` with `__INPUT__` placeholders and `source_lines`, optional `proposal` (template + `changes`), `cases` with one concrete input set and the rule's expected integer each, and `findings`. Cover boundaries (limit, limit ± 1) and values outside 0–255 (for example 257 and -255).
+5. **Run** `brik64 validate --suite brik64/suite.json --lang <user language es|en> --json`. Use the user's language; the CLI never guesses it. Report the exact exit code and verdict counts. HTTP 429 is retried by the CLI; report any case still INCONCLUSIVE.
+6. **Report** from the generated files in `brik64-validation/`: `BLUEPRINT.md` (human report), `blueprint.json` (source of truth, schema 2.2.0), `logic-current.mmd` (failures red, inconclusive amber), `logic-proposed.mmd` (green only for covered cases that passed), `handoff.json`, `receipts.json`. Quote counterexamples as case ID, inputs, expected vs observed. Confirm `source_unchanged: true`.
+7. **Hand-off.** A proposal is never applied by the audit step. A separate step may change the code only after the user approves; then re-extract from the changed code and re-run the same suite.
+
+Closed PCD grammar per case: lower-case `let` / `if` / `else`, upper-case `PC` / `OUTPUT`, every condition in parentheses (`if (amount <= 1000) { OUTPUT 1; } else { OUTPUT 0; }`), every `if` has an `else`, comparisons `<= >= < > == !=` on signed 64-bit integers, nesting allowed, at most 4 KiB per case. No loops, calls, strings, floats or I/O; those return INCONCLUSIVE `unsupported_pcd_scope`.
+
+```pcd
+PC refund { let amount = __AMOUNT__; if (amount <= 1001) { OUTPUT 1; } else { OUTPUT 0; } }
+```
+
+Verdicts: `PASS` (observed equals expected), `REJECT` (observed differs), `INCONCLUSIVE` (missing rule, unsupported construct, invalid PCD, or service unavailable). Exit codes: `0` PASS, `1` REJECT, `2` usage/key/input, `3` INCONCLUSIVE, `4` internal, `5` transport. Same key as `check` (built-in key or `BRIK64_CHECK_KEY`, same daily and per-minute quotas).
+
+Bounds to state in every report: a PASS covers only the audited cases of the translated circuit, not exhaustive correctness of the original project; it is not an external or regulatory endorsement. No executable code is exported.
+
+## 3. Audit a project
 
 This is the workflow for "audit your project's code with BRIK64".
 
@@ -87,17 +110,18 @@ Source code is never uploaded. Only `.pcd` files are sent.
 
 Never invent a `PASS`.
 
-## 3. Consult documentation
+## 4. Consult documentation
 
 - https://docs.brik64.tech
 - https://docs.brik64.tech/llms.txt
 - https://docs.brik64.tech/llms-full.txt
 - https://docs.brik64.tech/cli-v01/commands.md
+- https://docs.brik64.tech/cli-v01/validate.md
 - https://docs.brik64.tech/current-availability.md
 
 Only use commands listed by `brik64 help`.
 
-## 4. Logic library (`brik64 logic`)
+## 5. Logic library (`brik64 logic`)
 
 Subcommands: `list [node-id]`, `show <logic-id>`, `search <query>`, `import <logic-id>`, `pull <logic-id>` (alias of `import`), `cache <status|path|clear>`, `verify <file.pcd|logic-id>`, `update`.
 
@@ -123,7 +147,7 @@ brik64 logic cache status
 brik64 logic update --dry-run
 ```
 
-## 5. Check one `.pcd` (`brik64 check`)
+## 6. Check one `.pcd` (`brik64 check`)
 
 ```bash
 brik64 check path/to/file.pcd --json
@@ -135,7 +159,7 @@ Exit codes: `0` PASS, `1` REJECT, `2` usage/key/input, `3` INCONCLUSIVE, `4` int
 
 Always report the exact exit code and verdict. Never invent or simulate a `PASS`.
 
-## 6. Write `.pcd`, select monomers, and reason about Polymers
+## 7. Write `.pcd`, select monomers, and reason about Polymers
 
 - **PCD authoring:** Write `.pcd` files manually (`PC <name>`, explicit `fn ...`, fail-closed branches returning defined values, no hidden external state). End every circuit with a concrete `OUTPUT (...)` statement; without it the hosted engine returns REJECT `pcd_missing_output` (CLI v0.1.4). For a project audit, put them in `.brik/pcd/`. Only use commands listed by `brik64 help`. Use standard arithmetic operators (`+`, `-`, `*`) in checkable `.pcd` files. Verified closed circuits:
 
@@ -183,7 +207,7 @@ This public theory comes from **Digital Circuitality**, published on [Academia.e
 
 See [references/pcd-monomers-polymers.md](references/pcd-monomers-polymers.md).
 
-## 7. MCP (`brik64 mcp`)
+## 8. MCP (`brik64 mcp`)
 
 Read-only JSON-RPC 2.0 MCP server over newline-delimited stdio. Tools (only these four): `search_logics`, `list_area`, `get_logic`, `import_logic` (never writes to disk).
 
@@ -193,7 +217,7 @@ brik64 mcp [--ref <tag|sha>] [--offline] [--source <dir>]
 
 `--ref` default `bc57c0e` (`BRIK64_LOGIC_REF`). `--source` reads a local checkout (`BRIK64_LOGIC_SOURCE`). The wish-list in `https://docs.brik64.tech/integrations/mcp.md` is not implemented (**DESCONOCIDO**).
 
-## 8. Telemetry (`brik64 telemetry`)
+## 9. Telemetry (`brik64 telemetry`)
 
 Subcommands: `status`, `off`, `on`, `explain`. Flags: `--json`, `--help` / `-h`.
 
@@ -201,7 +225,7 @@ Default policy: opt-out with a first-run TTY notice (stub transport in v0.1; no 
 
 Exit codes: `0` success, `2` usage error, `4` internal error.
 
-## 9. Discipline skills
+## 10. Discipline skills
 
 - `brik64-science` — laboratory logics and the reproducible-research package.
 - `brik64-code` — data-structure logics. Repository audits use **Audit a project** above.
