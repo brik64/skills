@@ -82,7 +82,7 @@ Do not link or run an install script from a tag snapshot of the source tree. The
    - `cases`: array of `{ "id", "inputs", "expected" }`. `expected` is the rule's integer. Include the limit, the limit plus or minus 1, and values outside 0–255 (for example `257` and `-255`).
    - `findings`: array of `{ "id", "title", "line", "impact", "proposed_change" }`
 
-   Rendered case grammar: lower-case `let`, `if`, `else`; upper-case `PC`, `OUTPUT`; every condition in parentheses; every `if` has an `else`; every path ends in `OUTPUT <int>`; comparisons `<=`, `>=`, `<`, `>`, `==`, `!=` on signed 64-bit integers; nesting allowed; at most 4 KiB per rendered case. Loops, calls, strings, floats, and I/O cannot be a closed integer PCD.
+   Rendered case grammar: lower-case `let`, `if`, `else`; upper-case `PC`, `OUTPUT`; every condition in parentheses; every `if` has an `else`; every path ends in `OUTPUT <int>`; comparisons `<=`, `>=`, `<`, `>`, `==`, `!=` on signed 64-bit integers; nesting allowed; at most 4 KiB per rendered case. Loops, calls, strings, floats, and I/O cannot be a closed integer PCD. When a decision has an approved rule but cannot be written that way, follow **Unsupported decisions** in step 9: keep the rule's expected integer and the literal construct.
 
 7. **Run.** Report language is the user's language. Spanish: `--lang es`. English: `--lang en`. Never guess.
 
@@ -96,15 +96,16 @@ Flags that exist on this command: `--out <dir>` (default `brik64-validation`; a 
 brik64 validate <case.pcd> --expect <int> --json
 ```
 
-Only the rendered closed PCD and its expected integer are sent. `cases/*.pcd` in the output directory are the exact payloads. Source code is not uploaded and is not modified.
+Only the rendered case and its expected integer are sent. A decision that fits the grammar is a closed integer PCD. An unsupported decision is sent as the literal construct with the rule's expected integer (**Unsupported decisions** in step 9). `cases/*.pcd` in the output directory are the exact payloads. Source code is not uploaded and is not modified.
 
 8. **Report from the generated files.** Read `BLUEPRINT.md` and `blueprint.json` (`blueprint.json` is the source of truth, schema `brik64.logic-blueprint` 2.2.0). Do not hand-write or edit the Markdown report. `logic-current.mmd` is the current logic: red marks reproduced failures, amber marks inconclusive decisions. When a proposal exists, `logic-proposed.mmd` carries that proposal and the generated blueprint carries its pseudocode. Green only for cases confirmed on the repeated case matrix. A proposed map is not an applied change. Applying it is a separate approved step; then re-extract and re-run the same suite. Also read `handoff.json` and `receipts.json` when the CLI wrote them. State that a PASS covers only the audited cases of the translated circuit. Do not claim exhaustive correctness. Say validated. Do not name the validator build or internal engine details. Do not publish keys.
 
-9. **Keep three outcomes separate.**
+9. **Keep outcomes separate.**
 
    - Proven violation: REJECT, with the counterexample (case id, inputs, expected versus observed).
-   - Unsupported case: INCONCLUSIVE `unsupported_pcd_scope` (loops, calls, strings, floats, I/O, or any construct that is not a closed integer PCD).
-   - Unverified translation, or a missing rule: INCONCLUSIVE. Missing rule is `expected_result_required`, never PASS.
+   - No approved rule: INCONCLUSIVE `expected_result_required`, never PASS. Never copy the code's current behavior into `expected`.
+
+   Unsupported decisions. When a decision has an approved rule but its logic cannot be written as a closed integer PCD (loops, floats, strings, calls, I/O), do not drop the expected value: write the case with the rule's expected integer and the literal construct, so the CLI returns INCONCLUSIVE `unsupported_pcd_scope` (a loop may return `invalid_pcd`). Report these under a separate heading 'Unsupported (not translated)', distinct from 'No approved rule' (INCONCLUSIVE `expected_result_required`) and from proven violations (REJECT). Never rewrite an unsupported decision into a simplified PCD and call it validated; if you translate it (for example floats to integer cents), label it 'Unverified translation' in the report.
 
 10. **Service unavailable: stop, with no verdict.** Key errors, quota errors, and transport errors (exit `2` for usage/key/input, exit `5` for transport, or INCONCLUSIVE because the service is unavailable, including a quota failure after the CLI's bounded HTTP 429 retries) are not verdicts. Stop. Report the exact error. If the CLI produced no `BLUEPRINT.md` and `blueprint.json` pair, say that no BLUEPRINT pair was produced.
 
