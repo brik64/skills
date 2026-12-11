@@ -15,6 +15,8 @@ Agent skills for BRIK64 CLI v0.1.5: one general skill (`brik64`) plus four disci
 
 ## Skill index
 
+Default audit policy: [decompose logic into monomers first](skills/brik64/references/monomer-first-audit.md). Monomer coverage and hosted PCD validation are separate, and Blueprint artifacts are English-only.
+
 | Skill | Purpose | Folder |
 |---|---|---|
 | `brik64` | General BRIK64 system skill. Project audit is validate-first (`brik64 validate`) for the phrases Audit my project with brik64.tech and Audita mi proyecto con brik64.tech (the earlier code-audit phrases still work). Also covers CLI v0.1.5 install, hosted check, inventory (`init`, `blueprint`), legacy diagnostic (`audit`), `docs.brik64.tech`, `.pcd` authoring, monomers, Polymer/EVA, the logic library, and read-only `brik64 mcp`. | [skills/brik64/](skills/brik64/) |

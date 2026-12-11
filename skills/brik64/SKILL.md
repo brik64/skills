@@ -15,7 +15,7 @@ Project-audit triggers: `Audit my project with brik64.tech` and `Audita mi proye
 BRIK64 CLI v0.1.5 commands (no others):
 
 1. `brik64 check <file.pcd> [--json] [--map <dir>] [--no-map] [--quiet] [--endpoint <url>]`
-2. `brik64 validate <case.pcd> --expect <int> [--json] [--endpoint <url>]` / `brik64 validate --suite <suite.json> --lang es|en [--out brik64-validation] [--root <dir>] [--json] [--force]`
+2. `brik64 validate <case.pcd> --expect <int> [--json] [--endpoint <url>]` / `brik64 validate --suite <suite.json> --lang en [--out brik64-validation] [--root <dir>] [--json] [--force]`
 3. `brik64 init [--profile startup|enterprise] [--structure modular|flat] [--force] [--json]`
 4. `brik64 audit [path] [--out .brik/audit] [--json] [--endpoint <url>] [--no-map] [--fail-on reject|inconclusive]`
 5. `brik64 blueprint [path] [--out brik64-blueprint] [--mermaid] [--json]`
@@ -62,6 +62,8 @@ Do not link or run an install script from a tag snapshot of the source tree. The
 
 3. **Read the code without modifying it.** Read the relevant source. Do not edit, stage, format, generate into, or execute it.
 
+**Required default: monomer-first analysis.** Before running the selected decisions, follow the [monomer-first audit contract](references/monomer-first-audit.md). Treat decomposition coverage separately from validation.
+
 4. **Pick the business decisions.** Choose the bounded decisions under audit (gates, limits, pricing, eligibility, retries, and other integer decisions). One decision, one suite, unless the user asked for several.
 
 5. **Independent rule per decision.** For each decision, find an approved rule that was not derived from the code under audit: a spec, a policy, a ticket, or an owner statement. Record its id, exact text, and origin. No rule means no `expected`. The result is INCONCLUSIVE `expected_result_required`, never PASS. Never copy the code's current behavior into `expected`.
@@ -70,7 +72,7 @@ Do not link or run an install script from a tag snapshot of the source tree. The
 
    - `format`: `brik64.validation_suite`
    - `version`: `1`
-   - `locale`: BCP 47 locale such as `es-ES` or `en`. This field does not choose the report language.
+   - `locale`: `en-US`. Blueprint artifacts are English regardless of the user’s chat language.
    - `project`: project name
    - `module`: module name
    - `sources`: array of `{ "path": "<relative path>" }` with optional `sha256`. If `sha256` is set and the file changed, the CLI stops and asks for a fresh extract. Do not edit the source to satisfy the hash.
@@ -84,10 +86,10 @@ Do not link or run an install script from a tag snapshot of the source tree. The
 
    Rendered case grammar: lower-case `let`, `if`, `else`; upper-case `PC`, `OUTPUT`; every condition in parentheses; every `if` has an `else`; every path ends in `OUTPUT <int>`; comparisons `<=`, `>=`, `<`, `>`, `==`, `!=` on signed 64-bit integers; nesting allowed; at most 4 KiB per rendered case. Loops, calls, strings, floats, and I/O cannot be a closed integer PCD. When a decision has an approved rule but cannot be written that way, follow **Unsupported decisions** in step 9: keep the rule's expected integer and the literal construct.
 
-7. **Run.** Report language is the user's language. Spanish: `--lang es`. English: `--lang en`. Never guess.
+7. **Run.** Use `--lang en` for the English Blueprint, even when replying to the user in another language.
 
 ```bash
-brik64 validate --suite <suite.json> --lang <user language> --json
+brik64 validate --suite <suite.json> --lang en --json
 ```
 
 Flags that exist on this command: `--out <dir>` (default `brik64-validation`; a non-empty directory needs `--force`), `--root <dir>`, `--json`, `--force`, and on the single-case form `--endpoint <url>`. For audit-grade source observations, use `--fidelity-evidence <file> --fidelity-sha256 <approved digest>` only if you have the independent evidence and digest. Without it, report the result as PCD-only validation. Do not invent flags. One case with no suite file:
@@ -98,7 +100,7 @@ brik64 validate <case.pcd> --expect <int> --json
 
 Only the rendered case and its expected integer are sent. A decision that fits the grammar is a closed integer PCD. An unsupported decision is sent as the literal construct with the rule's expected integer (**Unsupported decisions** in step 9). `cases/*.pcd` in the output directory are the exact payloads. Source code is not uploaded and is not modified.
 
-8. **Report from the generated files.** Read `BLUEPRINT.md` and `blueprint.json` (`blueprint.json` is the source of truth, schema `brik64.logic-blueprint` 2.2.0). Do not hand-write or edit the Markdown report. `logic-current.mmd` is the current logic: red marks reproduced failures, amber marks inconclusive decisions. When a proposal exists, `logic-proposed.mmd` carries that proposal and the generated blueprint carries its pseudocode. Green only for cases confirmed on the repeated case matrix. A proposed map is not an applied change. Applying it is a separate approved step; then re-extract and re-run the same suite. Also read `handoff.json` and `receipts.json` when the CLI wrote them. State that a PASS covers only the audited cases of the translated circuit. Do not claim exhaustive correctness. Say validated. Do not name the validator build or internal engine details. Do not publish keys.
+8. **Report from the generated files.** Read `BLUEPRINT.md` and `blueprint.json` (`blueprint.json` is the source of truth, schema `brik64.logic-blueprint` 2.2.0). Do not hand-write or edit the Markdown report. `logic-current.mmd` is the current logic: red marks reproduced failures, amber marks inconclusive decisions. When a proposal exists, `logic-proposed.mmd` carries that proposal. Mermaid belongs within its Blueprint logic section; if a required diagram is missing or not embedded, state the exporter limitation rather than backfilling it as native output. Green only for cases confirmed on the repeated case matrix. A proposed map is not an applied change. Applying it is a separate approved step; then re-extract and re-run the same suite. Also read `handoff.json` and `receipts.json` when the CLI wrote them. State that a PASS covers only the audited cases of the translated circuit. Do not claim exhaustive correctness. Say validated. Do not name the validator build or internal engine details. Do not publish keys.
 
 9. **Keep outcomes separate.**
 

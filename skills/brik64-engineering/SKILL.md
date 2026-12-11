@@ -10,6 +10,8 @@ Read and follow `brik64` for install, docs, PCD, monomers, composition, CLI vali
 
 To audit a repository, follow **Audit a project (validate-first)** in `brik64` (`brik64 validate --suite <suite.json> --lang <user language> --json`). Do not replace that report with `brik64 init`, `brik64 blueprint`, `brik64 audit`, or `brik64 check`. A check or audit PASS is never a validation PASS.
 
+Use the [monomer-first audit contract](../brik64/references/monomer-first-audit.md) by default. Keep unmapped operations explicit and never equate a hosted validation PASS with a verified monomer mapping.
+
 ## Engineering catalog status (`brik64-logic` `main` `af2a36be`, 2026-11-29)
 
 - **Domain counts (`engineering`):** `0 VALIDATED`, `0 DRAFT`, `0 PLANNED`, `0 total logics`.
