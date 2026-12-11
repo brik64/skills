@@ -1,7 +1,7 @@
 ---
 name: brik64-science
-version: 0.1.4
-description: BRIK64 discipline skill for scientific and laboratory workflows and the open reproducible-research methodology (SHA-256 frozen inputs, pinned logic import/verify, hosted brik64 check, peer-review package layout, and the 4 DRAFT science/laboratory logics on brik64-logic main af2a36be). Use for scientific studies, laboratory calculations, or research packages with BRIK64 CLI v0.1.4.
+version: 0.1.5
+description: BRIK64 discipline skill for scientific and laboratory workflows and the open reproducible-research methodology (SHA-256 frozen inputs, pinned logic import/verify, hosted brik64 check, peer-review package layout, and the 4 DRAFT science/laboratory logics on brik64-logic main af2a36be). Use for scientific studies, laboratory calculations, or research packages with BRIK64 CLI v0.1.5.
 ---
 
 # BRIK64 Science Discipline Skill
@@ -70,7 +70,7 @@ brik64 logic verify ./logics/tare_net.pcd \
 
 ### Step 3: Run hosted `brik64 check`
 
-Read `logs/version.json`. Stop unless `version` is `0.1.4` or newer per the release manifest and `engine.key_source` is not `none`. Do not invent a `PASS`.
+Read `logs/version.json`. Stop unless `version` is `0.1.5` or newer per the release manifest and `engine.key_source` is not `none`. Do not invent a `PASS`.
 
 Default origin is `https://check.brik64.tech`. Override with `--endpoint <url>` or `BRIK64_CHECK_ORIGIN`.
 

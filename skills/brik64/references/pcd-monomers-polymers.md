@@ -10,7 +10,7 @@ PCD (**Program Circuit Description**) is a circuit blueprint for bounded logic, 
 2. Declare explicit inputs and output values.
 3. Specify fail-closed branches first (invalid, out-of-range, or zero/negative inputs block).
 4. Write the `.pcd` file manually and review every branch. For the legacy structural diagnostic, save it under `.brik/pcd/` (`brik64 init` creates that directory). A project audit follows **Audit a project (validate-first)** in `SKILL.md`. Only use commands listed by `brik64 help`.
-5. End every circuit with a concrete `OUTPUT (...)` statement; without it the hosted engine returns REJECT `pcd_missing_output` (CLI v0.1.4). Use standard arithmetic operators (`+`, `-`, `*`) in checkable `.pcd` files.
+5. End every circuit with a concrete `OUTPUT (...)` statement; without it the hosted engine returns REJECT `pcd_missing_output` (CLI v0.1.5). Use standard arithmetic operators (`+`, `-`, `*`) in checkable `.pcd` files.
 
 Public tutorial example (`order_risk`):
 
@@ -63,11 +63,11 @@ When editing an enveloped PCD: update `pcd_source`, recompute `canonical.semanti
 
 - Bounded requirement restated; inputs and outputs named.
 - Fail-closed behavior explicit; every branch returns a value.
-- End every circuit with a concrete `OUTPUT (...)` statement; without it the hosted engine returns REJECT `pcd_missing_output` (CLI v0.1.4).
+- End every circuit with a concrete `OUTPUT (...)` statement; without it the hosted engine returns REJECT `pcd_missing_output` (CLI v0.1.5).
 - Monomer identifiers such as `MC_00.ADD8` are catalog names; the hosted engine does not execute direct monomer calls yet and returns REJECT `pcd_unsupported_construct`, so use standard arithmetic operators in checkable `.pcd` files.
 - No hidden external state or source context required to review the circuit.
 
-## Monomer selection (BRIK64 CLI v0.1.4 scope)
+## Monomer selection (BRIK64 CLI v0.1.5 scope)
 
 > Core-first. Extended only when necessary and explicitly justified.
 
@@ -95,7 +95,7 @@ Evidence status:
 | Crypto-shaped helpers | Digest or integrity helpers only when the trust boundary is explicit. |
 | Specialized / extended domains | Network, graphics, audio, filesystem extensions, concurrency, or interop needing an external contract. |
 
-### Monomer catalog names (BRIK64 CLI v0.1.4)
+### Monomer catalog names (BRIK64 CLI v0.1.5)
 
 Monomer identifiers such as `MC_00.ADD8` are catalog names; the hosted engine does not execute direct monomer calls yet and returns REJECT `pcd_unsupported_construct`, so use standard arithmetic operators in checkable `.pcd` files.
 
@@ -113,7 +113,7 @@ Inputs / outputs / blocked cases:
 Evidence status:
 ```
 
-## Polymer composition and EVA structure (conceptual in BRIK64 CLI v0.1.4)
+## Polymer composition and EVA structure (conceptual in BRIK64 CLI v0.1.5)
 
 ```text
 Monomer -> PCD Blueprint -> Polymer -> Application/System topology
@@ -127,7 +127,7 @@ Monomer -> PCD Blueprint -> Polymer -> Application/System topology
 | Polymer | A composed logic unit built from one or more PCD candidates and their dependencies. |
 | Application/System topology | Larger graph of Polymers, artifacts, and integration boundaries. |
 
-**BRIK64 CLI v0.1.4 boundary:** There is no polymerize command. `brik64 blueprint [path] [--out brik64-blueprint] [--mermaid] [--json]` writes a local inventory and does not upload source. A repository audit follows **Audit a project (validate-first)** in `SKILL.md`. `brik64 check` and `brik64 audit` are the legacy structural diagnostic of individual `.pcd` files. Only use commands listed by `brik64 help`.
+**BRIK64 CLI v0.1.5 boundary:** There is no polymerize command. `brik64 blueprint [path] [--out brik64-blueprint] [--mermaid] [--json]` writes a local inventory and does not upload source. A repository audit follows **Audit a project (validate-first)** in `SKILL.md`. `brik64 check` and `brik64 audit` are the legacy structural diagnostic of individual `.pcd` files. Only use commands listed by `brik64 help`.
 
 ### Failure propagation and review rules
 

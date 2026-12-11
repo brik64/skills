@@ -1,7 +1,7 @@
 ---
 name: brik64-engineering
-version: 0.1.4
-description: BRIK64 discipline skill for engineering workflows (civil-and-structural, control-systems, electrical, mechanical, robotics, thermal-and-hvac), documenting that the engineering domain on brik64-logic main af2a36be has 0 logics and 0 PLANNED slots as of 2026-11-29. Use for engineering domain inquiries with BRIK64 CLI v0.1.4.
+version: 0.1.5
+description: BRIK64 discipline skill for engineering workflows (civil-and-structural, control-systems, electrical, mechanical, robotics, thermal-and-hvac), documenting that the engineering domain on brik64-logic main af2a36be has 0 logics and 0 PLANNED slots as of 2026-11-29. Use for engineering domain inquiries with BRIK64 CLI v0.1.5.
 ---
 
 # BRIK64 Engineering Discipline Skill
@@ -31,6 +31,6 @@ brik64 logic list engineering --source ./brik64-logic
 
 3. **If authoring a local engineering `.pcd` circuit manually:** Follow `brik64`:
    - State physical units, bounds, and fail-closed safety limits explicitly in surrounding documentation and circuit branches.
-   - Use BRIK64 CLI v0.1.4 PCD syntax: standard arithmetic operators (`+`, `-`, `*`) in checkable `.pcd` files. Monomer identifiers such as `MC_00.ADD8` are catalog names; the hosted engine does not execute direct monomer calls yet and returns REJECT `pcd_unsupported_construct`. Mark any other monomer identifier **DESCONOCIDO**. End every circuit with a concrete `OUTPUT (...)` statement; without it the hosted engine returns REJECT `pcd_missing_output` (CLI v0.1.4).
-   - Run `brik64 version --json`. Stop unless `version` is `0.1.4` or newer per the release manifest and `engine.key_source` is not `none`. Then run `brik64 check <file.pcd> --json` and report the exact exit code and verdict (`0` PASS, `1` REJECT, `2` usage/key/input, `3` INCONCLUSIVE, `4` internal, `5` transport). Never invent a `PASS`. To audit a repository, follow **Audit a project (validate-first)** in `brik64`.
+   - Use BRIK64 CLI v0.1.5 PCD syntax: standard arithmetic operators (`+`, `-`, `*`) in checkable `.pcd` files. Monomer identifiers such as `MC_00.ADD8` are catalog names; the hosted engine does not execute direct monomer calls yet and returns REJECT `pcd_unsupported_construct`. Mark any other monomer identifier **DESCONOCIDO**. End every circuit with a concrete `OUTPUT (...)` statement; without it the hosted engine returns REJECT `pcd_missing_output` (CLI v0.1.5).
+   - Run `brik64 version --json`. Stop unless `version` is `0.1.5` or newer per the release manifest and `engine.key_source` is not `none`. Then run `brik64 check <file.pcd> --json` and report the exact exit code and verdict (`0` PASS, `1` REJECT, `2` usage/key/input, `3` INCONCLUSIVE, `4` internal, `5` transport). Never invent a `PASS`. To audit a repository, follow **Audit a project (validate-first)** in `brik64`.
    - Keep the claim boundary explicit: `Checked against rules R1-R9 (v0.1). This is not a proof of correctness.`

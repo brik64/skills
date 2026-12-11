@@ -1,7 +1,7 @@
 ---
 name: brik64-code
-version: 0.1.4
-description: BRIK64 discipline skill for software and computer-science workflows, covering the 5 VALIDATED computer-science data-structure logics on brik64-logic main af2a36be and PLANNED catalog boundaries. Use for code, algorithms, or data-structure logic tasks with BRIK64 CLI v0.1.4.
+version: 0.1.5
+description: BRIK64 discipline skill for software and computer-science workflows, covering the 5 VALIDATED computer-science data-structure logics on brik64-logic main af2a36be and PLANNED catalog boundaries. Use for code, algorithms, or data-structure logic tasks with BRIK64 CLI v0.1.5.
 ---
 
 # BRIK64 Code Discipline Skill
@@ -40,7 +40,7 @@ brik64 logic pull computer-science/data-structures/arrays/array_simple --dest ./
 brik64 logic verify ./logics/array_simple.pcd --id computer-science/data-structures/arrays/array_simple --ref <recorded-ref> --json
 ```
 
-3. **Run hosted `brik64 check`:** Run `brik64 version --json`. Stop unless `version` is `0.1.4` or newer per the release manifest and `engine.key_source` is not `none`. Never invent a `PASS`.
+3. **Run hosted `brik64 check`:** Run `brik64 version --json`. Stop unless `version` is `0.1.5` or newer per the release manifest and `engine.key_source` is not `none`. Never invent a `PASS`.
 
 ```bash
 brik64 check ./logics/array_simple.pcd --json
@@ -48,4 +48,4 @@ brik64 check ./logics/array_simple.pcd --json
 
 Report the exact exit code and verdict (`0` PASS, `1` REJECT, `2` usage/key/input, `3` INCONCLUSIVE, `4` internal, `5` transport).
 
-4. **When a needed CS logic is `PLANNED` or absent:** State explicitly that the catalog slot is **PLANNED** (or **DESCONOCIDO** if absent). If authoring a custom local `.pcd` circuit, follow the BRIK64 CLI v0.1.4 public syntax in `brik64`: standard arithmetic operators (`+`, `-`, `*`), explicit bounds, and fail-closed branches. End every circuit with a concrete `OUTPUT (...)` statement; without it the hosted engine returns REJECT `pcd_missing_output` (CLI v0.1.4). Monomer identifiers such as `MC_00.ADD8` are catalog names; the hosted engine does not execute direct monomer calls yet and returns REJECT `pcd_unsupported_construct`. Keep the claim boundary clear (`Checked against rules R1-R9 (v0.1). This is not a proof of correctness.`).
+4. **When a needed CS logic is `PLANNED` or absent:** State explicitly that the catalog slot is **PLANNED** (or **DESCONOCIDO** if absent). If authoring a custom local `.pcd` circuit, follow the BRIK64 CLI v0.1.5 public syntax in `brik64`: standard arithmetic operators (`+`, `-`, `*`), explicit bounds, and fail-closed branches. End every circuit with a concrete `OUTPUT (...)` statement; without it the hosted engine returns REJECT `pcd_missing_output` (CLI v0.1.5). Monomer identifiers such as `MC_00.ADD8` are catalog names; the hosted engine does not execute direct monomer calls yet and returns REJECT `pcd_unsupported_construct`. Keep the claim boundary clear (`Checked against rules R1-R9 (v0.1). This is not a proof of correctness.`).

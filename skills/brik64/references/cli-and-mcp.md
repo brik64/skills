@@ -1,4 +1,4 @@
-# BRIK64 CLI v0.1.4 reference
+# BRIK64 CLI v0.1.5 reference
 
 Companion reference for `skills/brik64/SKILL.md`. Command lines and flags match `brik64 help`.
 
@@ -16,13 +16,13 @@ Windows:
 irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex
 ```
 
-Requires Node.js 24 or newer. The installer verifies SHA-256 against `SHA256SUMS.txt` and does not verify the Sigstore signature. There is no public npm package. Verify with `brik64 version --json`. Continue only when `version` is `0.1.4` or newer per the release manifest and `engine.key_source` is not `none`. Official v0.1.4 builds embed a built-in pilot key for the invite-only hosted pilot (per-key daily and per-minute quotas) on `https://check.brik64.tech`. `engine.builtin_key` reports the built-in key id. The built-in key is sent only to that origin and is never printed. `BRIK64_CHECK_KEY` (or `key_env` / `invite_key` in `.brik/check-client.json`) overrides it. Request a personal key at contact@brik64.tech (https://brik64.tech/contact?intent=access). Do not promise access beyond that pilot.
+Requires Node.js 24 or newer. The installer verifies SHA-256 against `SHA256SUMS.txt` and does not verify the Sigstore signature. There is no public npm package. Verify with `brik64 version --json`. Continue only when `version` is `0.1.5` or newer per the release manifest and `engine.key_source` is not `none`. Official v0.1.5 builds embed a built-in pilot key for the invite-only hosted pilot (per-key daily and per-minute quotas) on `https://check.brik64.tech`. `engine.builtin_key` reports the built-in key id. The built-in key is sent only to that origin and is never printed. `BRIK64_CHECK_KEY` (or `key_env` / `invite_key` in `.brik/check-client.json`) overrides it. Request a personal key at contact@brik64.tech (https://brik64.tech/contact?intent=access). Do not promise access beyond that pilot.
 
 ```bash
 export BRIK64_CHECK_KEY=<key>
 ```
 
-Stop and report `version` and `engine.key_source` unless `version` is `0.1.4` or newer per the release manifest and `engine.key_source` is not `none`. If the built-in key is rejected, the CLI exits `2` with `CHK_KEY_INVALID`: "The built-in v0.1.4 key was rejected. It has probably been revoked." Run `brik64 update`, see https://brik64.tech/cli, or export `BRIK64_CHECK_KEY`.
+Stop and report `version` and `engine.key_source` unless `version` is `0.1.5` or newer per the release manifest and `engine.key_source` is not `none`. If the built-in key is rejected, the CLI exits `2` with `CHK_KEY_INVALID`: "The built-in v0.1.5 key was rejected. It has probably been revoked." Run `brik64 update`, see https://brik64.tech/cli, or export `BRIK64_CHECK_KEY`.
 
 Default origin is `https://check.brik64.tech`. Override with `--endpoint <url>` or `BRIK64_CHECK_ORIGIN`. An origin in `.brik/check-client.json` is used when those are unset. A configured key is a Bearer token and is never printed.
 
@@ -33,7 +33,7 @@ brik64 update [--check] [--dry-run] [--no-update-check] [--json]
 brik64 self-update [--check] [--dry-run] [--no-update-check] [--json]
 ```
 
-`self-update` is an alias of `update`. SHA-256 is verified before applying a release. Disable with `--no-update-check`, `BRIK64_NO_UPDATE=1`, or `update_check: false` in `config.json`. Exit codes: `0` up to date / checked / dry-run ok, `1` integrity failure, `2` usage error, `3` network/auth error, `4` internal. Today `@brik64/cli` is installed from `install.sh` / `install.ps1`. No public npm package or release binaries are published yet. Official v0.1.4 builds include a built-in pilot key, so `brik64 validate`, `brik64 check`, and `brik64 audit` can run on the default origin, with per-key daily and per-minute quotas. Do not promise access beyond that pilot.
+`self-update` is an alias of `update`. SHA-256 is verified before applying a release. Disable with `--no-update-check`, `BRIK64_NO_UPDATE=1`, or `update_check: false` in `config.json`. Exit codes: `0` up to date / checked / dry-run ok, `1` integrity failure, `2` usage error, `3` network/auth error, `4` internal. Today `@brik64/cli` is installed from `install.sh` / `install.ps1`. There is no public npm package. Signed release binaries are available on [GitHub](https://github.com/brik64/brik64/releases/tag/v0.1.5). Official v0.1.5 builds include a built-in pilot key, so `brik64 validate`, `brik64 check`, and `brik64 audit` can run on the default origin, with per-key daily and per-minute quotas. Do not promise access beyond that pilot.
 
 Source: [brik64/brik64](https://github.com/brik64/brik64#readme). Docs: [https://docs.brik64.tech](https://docs.brik64.tech).
 
@@ -67,7 +67,7 @@ Only use commands listed by `brik64 help`. If a command is absent from `brik64 h
 check <file.pcd> [--json] [--map <dir>] [--no-map] [--quiet] [--endpoint <url>]
 ```
 
-Hosted engine. Default origin `https://check.brik64.tech`. Official v0.1.4 builds include a built-in key for that origin. Stop unless `version` is `0.1.4` or newer per the release manifest and `engine.key_source` is not `none`. Loopback origins (`127.0.0.1`, `localhost`, `::1`) are for the local contract stub and may run without a key. This client does not evaluate rules and does not generate code.
+Hosted engine. Default origin `https://check.brik64.tech`. Official v0.1.5 builds include a built-in key for that origin. Stop unless `version` is `0.1.5` or newer per the release manifest and `engine.key_source` is not `none`. Loopback origins (`127.0.0.1`, `localhost`, `::1`) are for the local contract stub and may run without a key. This client does not evaluate rules and does not generate code.
 
 Exit codes: `0` PASS, `1` REJECT, `2` usage/key/input, `3` INCONCLUSIVE, `4` internal, `5` transport.
 
@@ -129,7 +129,7 @@ audit [path] [--out .brik/audit] [--json] [--endpoint <url>] [--no-map] [--fail-
 
 Checks every `.pcd` file through the hosted engine. Default origin `https://check.brik64.tech`. Source code is never uploaded. Only `.pcd` files are sent.
 
-A missing key (`engine.key_source` is `none`) on a non-loopback origin exits `2` with `CHK_KEY_REQUIRED` and does not walk the tree: "BRIK64_CHECK_KEY is not set." Export `BRIK64_CHECK_KEY=<your key>` (request one at brik64.tech/contact?intent=access or contact@brik64.tech; details at brik64.tech/cli) or set `key_env` / `invite_key` in `.brik/check-client.json`. Official v0.1.4 builds include a built-in key for https://check.brik64.tech. HTTP 401 and 403 exit `2` with `CHK_KEY_INVALID`.
+A missing key (`engine.key_source` is `none`) on a non-loopback origin exits `2` with `CHK_KEY_REQUIRED` and does not walk the tree: "BRIK64_CHECK_KEY is not set." Export `BRIK64_CHECK_KEY=<your key>` (request one at brik64.tech/contact?intent=access or contact@brik64.tech; details at brik64.tech/cli) or set `key_env` / `invite_key` in `.brik/check-client.json`. Official v0.1.5 builds include a built-in key for https://check.brik64.tech. HTTP 401 and 403 exit `2` with `CHK_KEY_INVALID`.
 
 Writes `<out>/blueprint/`, `<out>/audit-report.json`, and `<out>/BRIK64_AUDIT_REPORT.md` (default `.brik/audit/audit-report.json` and `.brik/audit/BRIK64_AUDIT_REPORT.md`).
 
@@ -148,7 +148,7 @@ brik64 version [--json]
 brik64 --version
 ```
 
-Prints the installed `@brik64/cli` version. `brik64 --version` prints `brik64 0.1.4 (engine: hosted https://check.brik64.tech) key: built-in (v0.1.4)` (or `key: set` / `key: missing`). `--json` includes `engine.kind` `"hosted"`, `origin`, `engine.key_configured`, and `engine.key_source` (`env` | `config` | `builtin` | `none`). When the built-in key is active, `engine.builtin_key` reports the built-in key id. Decorative output is omitted when stdout is not a TTY. Stop unless `version` is `0.1.4` or newer per the release manifest and `engine.key_source` is not `none`.
+Prints the installed `@brik64/cli` version. `brik64 --version` prints `brik64 0.1.5 (engine: hosted https://check.brik64.tech) key: built-in (v0.1.5)` (or `key: set` / `key: missing`). `--json` includes `engine.kind` `"hosted"`, `origin`, `engine.key_configured`, and `engine.key_source` (`env` | `config` | `builtin` | `none`). When the built-in key is active, `engine.builtin_key` reports the built-in key id. Decorative output is omitted when stdout is not a TTY. Stop unless `version` is `0.1.5` or newer per the release manifest and `engine.key_source` is not `none`.
 
 ## `logic`
 
