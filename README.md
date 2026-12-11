@@ -15,7 +15,7 @@ Agent skills for BRIK64 CLI v0.1.5: one general skill (`brik64`) plus four disci
 
 ## Skill index
 
-Default audit policy: [decompose logic into monomers first](skills/brik64/references/monomer-first-audit.md). Monomer coverage and hosted PCD validation are separate, and Blueprint artifacts are English-only.
+Default audit policy: [decompose logic into monomers first](skills/brik64/references/monomer-first-audit.md). Conforming PCD contains only catalog monomers and approved composition. A hosted compatibility-fixture PASS does not make the fixture a conforming PCD. Blueprint artifacts are English-only.
 
 | Skill | Purpose | Folder |
 |---|---|---|

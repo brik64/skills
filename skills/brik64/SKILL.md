@@ -62,7 +62,7 @@ Do not link or run an install script from a tag snapshot of the source tree. The
 
 3. **Read the code without modifying it.** Read the relevant source. Do not edit, stage, format, generate into, or execute it.
 
-**Required default: monomer-first analysis.** Before running the selected decisions, follow the [monomer-first audit contract](references/monomer-first-audit.md). Treat decomposition coverage separately from validation.
+**Required default: monomer-first analysis.** Before running the selected decisions, follow the [monomer-first audit contract](references/monomer-first-audit.md). Treat decomposition coverage separately from validation. Final conforming PCD contains only catalog monomers and approved composition. The public v0.1.5 integer syntax below is a compatibility-fixture syntax; accepting it does not make it canonical PCD.
 
 4. **Pick the business decisions.** Choose the bounded decisions under audit (gates, limits, pricing, eligibility, retries, and other integer decisions). One decision, one suite, unless the user asked for several.
 
