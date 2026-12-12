@@ -1,0 +1,95 @@
+name: Sync CLI version
+
+# Inactive until vars.BRIK64_RELEASE_TRAIN_ENABLED is the string true.
+# Opens a pull request. Does not push main. Does not deploy.
+
+on:
+  repository_dispatch:
+    types:
+      - brik64-cli-release
+  workflow_dispatch:
+    inputs:
+      version:
+        description: CLI version to document (semver)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-release
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: ${{ vars.BRIK64_RELEASE_TRAIN_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Resolve version
+        id: version
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DISPATCH_VERSION: ${{ github.event.client_payload.version }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          # Same semver rule as scripts/sync-cli-version.mjs: optional leading v, no build metadata.
+          node --input-type=module <<'EOF'
+          import { appendFileSync } from "node:fs";
+
+          const raw =
+            (process.env.EVENT_NAME === "workflow_dispatch"
+              ? process.env.INPUT_VERSION
+              : process.env.DISPATCH_VERSION) ?? "";
+          if (raw.length === 0) {
+            console.error("error: missing version");
+            process.exit(1);
+          }
+          const match =
+            /^v?((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-(?:(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*))?)$/.exec(
+              raw,
+            );
+          if (!match) {
+            console.error("error: version is not semver");
+            process.exit(1);
+          }
+          appendFileSync(process.env.GITHUB_OUTPUT, `version=${match[1]}\n`);
+          EOF
+
+      - name: Sync CLI version references
+        env:
+          CLI_VERSION: ${{ steps.version.outputs.version }}
+        run: node scripts/sync-cli-version.mjs "$CLI_VERSION"
+
+      - name: Banned-string scan
+        run: node scripts/check-public-text.mjs
+
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore: document CLI ${{ steps.version.outputs.version }}"
+          committer: BRIK64 <brik64admin@users.noreply.github.com>
+          author: BRIK64 <brik64admin@users.noreply.github.com>
+          branch: chore/sync-cli-${{ steps.version.outputs.version }}
+          base: main
+          title: "chore: document CLI ${{ steps.version.outputs.version }}"
+          body: |
+            Updates the documented CLI version to ${{ steps.version.outputs.version }}.
+
+            The release train opened this pull request. Merging it is the human GO.
+            This workflow does not push main.
+          delete-branch: true
