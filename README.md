@@ -4,14 +4,14 @@
 
 # Skills for BRIK64
 
-Agent skills for BRIK64 CLI v0.1.5: one general skill (`brik64`) plus four discipline skills (`brik64-code`, `brik64-engineering`, `brik64-finance`, `brik64-science`).
+Agent skills for BRIK64 CLI v0.1.6: one general skill (`brik64`) plus four discipline skills (`brik64-code`, `brik64-engineering`, `brik64-finance`, `brik64-science`).
 
 [![docs](https://img.shields.io/badge/docs-docs.brik64.tech-1D4ED8)](https://docs.brik64.tech)
 [![license](https://img.shields.io/badge/license-Apache--2.0-1D4ED8)](LICENSE)
 
 ## About this project
 
-`brik64/skills` provides five agent skills under `skills/` — one general skill (`brik64`) plus four discipline skills (`brik64-science`, `brik64-code`, `brik64-finance`, `brik64-engineering`) — aligned to the BRIK64 CLI v0.1.5 command surface (`check`, `validate`, `init`, `audit`, `blueprint`, `logic`, `mcp`, `telemetry`, `update`, `version`, `help`), `brik64-logic` `main` (`af2a36be`, 2026-11-29), and public documentation at [https://docs.brik64.tech](https://docs.brik64.tech).
+`brik64/skills` provides five agent skills under `skills/` — one general skill (`brik64`) plus four discipline skills (`brik64-science`, `brik64-code`, `brik64-finance`, `brik64-engineering`) — aligned to the BRIK64 CLI command surface (`check`, `validate`, `init`, `audit`, `blueprint`, `logic`, `mcp`, `telemetry`, `update`, `version`, `help`), `brik64-logic` `main` (`af2a36be`, 2026-11-29), and public documentation at [https://docs.brik64.tech](https://docs.brik64.tech).
 
 ## Skill index
 

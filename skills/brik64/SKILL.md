@@ -1,10 +1,10 @@
 ---
 name: brik64
-version: 0.1.5
-description: General BRIK64 system skill for BRIK64 CLI v0.1.5. "Audit my project with brik64.tech" and "Audita mi proyecto con brik64.tech" start Audit a project (validate-first). Also covers install, hosted check, inventory (init, blueprint), legacy diagnostic (audit), docs.brik64.tech, .pcd authoring, monomers, Polymer/EVA, the brik64-logic catalog, and the read-only brik64 mcp server.
+version: 0.1.6
+description: General BRIK64 system skill for BRIK64 CLI v0.1.6. "Audit my project with brik64.tech" and "Audita mi proyecto con brik64.tech" start Audit a project (validate-first). Also covers install, hosted check, inventory (init, blueprint), legacy diagnostic (audit), docs.brik64.tech, .pcd authoring, monomers, Polymer/EVA, the brik64-logic catalog, and the read-only brik64 mcp server.
 ---
 
-# BRIK64 General Skill (BRIK64 CLI v0.1.5)
+# BRIK64 General Skill (BRIK64 CLI v0.1.6)
 
 This is the core skill for BRIK64. Discipline skills (`brik64-science`, `brik64-code`, `brik64-finance`, `brik64-engineering`) defer to this skill for CLI, documentation, PCD, monomer, composition, validation, logic-library, and MCP fundamentals.
 
@@ -12,7 +12,7 @@ Project-audit triggers: `Audit my project with brik64.tech` and `Audita mi proye
 
 ## Scope and honesty rules
 
-BRIK64 CLI v0.1.5 commands (no others):
+BRIK64 CLI command surface:
 
 1. `brik64 check <file.pcd> [--json] [--map <dir>] [--no-map] [--quiet] [--endpoint <url>]`
 2. `brik64 validate <case.pcd> --expect <int> [--json] [--endpoint <url>]` / `brik64 validate --suite <suite.json> --lang en [--out brik64-validation] [--root <dir>] [--json] [--force]`
@@ -58,7 +58,7 @@ irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | i
 
 Do not link or run an install script from a tag snapshot of the source tree. There is no public npm package. The installer verifies SHA-256 against `SHA256SUMS.txt`. It does not verify the Sigstore signature. `cosign verify-blob` is an optional manual step.
 
-2. **Version gate.** Run `brik64 version --json`. If an older CLI is installed, run `brik64 update` or the official installer, then check the version again. Continue only when `version` is `0.1.5` or newer per the release manifest and `engine.key_source` is not `none`. Otherwise stop and report those two fields. Do not invent a verdict. Official v0.1.5 builds include a built-in pilot key for the invite-only hosted validation pilot, with per-key daily and per-minute quotas. A personal key is `BRIK64_CHECK_KEY`, requested via contact@brik64.tech. Do not promise access beyond that pilot. Never print or publish a key.
+2. **Version gate.** Run `brik64 version --json`. If an older CLI is installed, use the official installer and run `brik64 update --check` to inspect release metadata, then check the version again. Continue only when `version` is `0.1.5` or newer per the release manifest and `engine.key_source` is not `none`. Otherwise stop and report those two fields. Do not invent a verdict. Official builds include a built-in pilot key for the invite-only hosted validation pilot, with per-key daily and per-minute quotas. A personal key is `BRIK64_CHECK_KEY`, requested via contact@brik64.tech. Do not promise access beyond that pilot. Never print or publish a key.
 
 3. **Read the code without modifying it.** Read the relevant source. Do not edit, stage, format, generate into, or execute it.
 
@@ -136,19 +136,19 @@ brik64 version --json
 brik64 help
 ```
 
-`brik64 --version` prints `brik64 0.1.5 (engine: hosted https://check.brik64.tech) key: built-in (v0.1.5)` (or `key: set` / `key: missing`). `brik64 version --json` reports the installed version, `engine.kind` `"hosted"`, `origin`, `engine.key_configured`, and `engine.key_source` (`env` | `config` | `builtin` | `none`). When the built-in key is active, `engine.builtin_key` reports the built-in key id.
+Use `brik64 version --json` to check the exact installed version and key source. `brik64 version --json` reports the installed version, `engine.kind` `"hosted"`, `origin`, `engine.key_configured`, and `engine.key_source` (`env` | `config` | `builtin` | `none`). When the built-in key is active, `engine.builtin_key` reports the built-in key id.
 
-Official v0.1.5 builds embed a built-in pilot key for the invite-only hosted pilot (per-key daily and per-minute quotas). `validate`, `check`, and `audit` use it on `https://check.brik64.tech` when `engine.key_source` is not `none`. The built-in key is sent only to that origin and is never printed. `BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, overrides it. Request a personal key at contact@brik64.tech or https://brik64.tech/contact?intent=access. Do not promise access beyond that pilot. A configured key is a Bearer token and is never printed.
+Official builds embed a built-in pilot key for the invite-only hosted pilot (per-key daily and per-minute quotas). `validate`, `check`, and `audit` use it on `https://check.brik64.tech` when `engine.key_source` is not `none`. The built-in key is sent only to that origin and is never printed. `BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, overrides it. Request a personal key at contact@brik64.tech or https://brik64.tech/contact?intent=access. Do not promise access beyond that pilot. A configured key is a Bearer token and is never printed.
 
 ```bash
 export BRIK64_CHECK_KEY=<key>
 ```
 
-Stop and report `version` and `engine.key_source` unless `version` is `0.1.5` or newer per the release manifest and `engine.key_source` is not `none`. If the built-in key is rejected, the CLI exits `2` with `CHK_KEY_INVALID`: "The built-in v0.1.5 key was rejected. It has probably been revoked." Run `brik64 update`, see https://brik64.tech/cli, or export `BRIK64_CHECK_KEY`. Requires Node.js 24 or newer. The installer verifies SHA-256 against `SHA256SUMS.txt` and does not verify the Sigstore signature.
+Stop and report `version` and `engine.key_source` unless `version` is `0.1.5` or newer per the release manifest and `engine.key_source` is not `none`. If the built-in key is rejected, the CLI exits `2` with `CHK_KEY_INVALID`: "The built-in key was rejected. It may have been revoked." Run `brik64 update --check`, see https://brik64.tech/cli, or export `BRIK64_CHECK_KEY`. Requires Node.js 24 or newer. The installer verifies SHA-256 against `SHA256SUMS.txt` and does not verify the Sigstore signature.
 
 Default origin is `https://check.brik64.tech`. Override with `--endpoint <url>` or `BRIK64_CHECK_ORIGIN`. An origin in `.brik/check-client.json` is used when those are unset. Loopback origins (`127.0.0.1`, `localhost`, `::1`) are for the local contract stub and may run without a key. This client does not evaluate rules and does not generate code.
 
-`brik64 update` and `brik64 self-update` check for a newer CLI release and verify SHA-256 before applying. Flags: `--check`, `--dry-run`, `--no-update-check`, `--json`. Disable with `--no-update-check`, `BRIK64_NO_UPDATE=1`, or `update_check: false` in `config.json`. Exit codes: `0` up to date / checked / dry-run ok, `1` integrity failure, `2` usage error, `3` network/auth error, `4` internal. Today `@brik64/cli` is installed from `install.sh` / `install.ps1`. There is no public npm package. Signed release binaries are available on [GitHub](https://github.com/brik64/brik64/releases/tag/v0.1.5). Official v0.1.5 builds include a built-in pilot key, so `brik64 validate`, `brik64 check`, and `brik64 audit` can run on the default origin, with per-key daily and per-minute quotas. Do not promise access beyond that pilot.
+`brik64 update` and `brik64 self-update` check for a newer CLI release; use the official installer to install it. Flags: `--check`, `--dry-run`, `--no-update-check`, `--json`. Disable with `--no-update-check`, `BRIK64_NO_UPDATE=1`, or `update_check: false` in `config.json`. Exit codes: `0` up to date / checked / dry-run ok, `1` integrity failure, `2` usage error, `3` network/auth error, `4` internal. Today `@brik64/cli` is installed from `install.sh` / `install.ps1`. There is no public npm package. Signed release binaries are available on [GitHub](https://github.com/brik64/brik64/releases/latest). Official builds include a built-in pilot key, so `brik64 validate`, `brik64 check`, and `brik64 audit` can run on the default origin, with per-key daily and per-minute quotas. Do not promise access beyond that pilot.
 
 Docs and source: [https://docs.brik64.tech](https://docs.brik64.tech) · [brik64/brik64](https://github.com/brik64/brik64#readme). Flag detail: [references/cli-and-mcp.md](references/cli-and-mcp.md).
 

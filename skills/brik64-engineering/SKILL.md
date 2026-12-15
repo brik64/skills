@@ -1,6 +1,6 @@
 ---
 name: brik64-engineering
-version: 0.1.5
+version: 0.1.6
 description: BRIK64 discipline skill for engineering workflows (civil-and-structural, control-systems, electrical, mechanical, robotics, thermal-and-hvac), documenting that the engineering domain on brik64-logic main af2a36be has 0 logics and 0 PLANNED slots as of 2026-11-29. Use for engineering domain inquiries with BRIK64 CLI v0.1.5.
 ---
 
