@@ -36,7 +36,7 @@ Before `brik64 validate`, `brik64 check`, or `brik64 audit`, run `brik64 version
 
 A validation `PASS` covers only the audited cases of the translated circuit. It is not exhaustive correctness and it is not an external or regulatory endorsement. Use "validated". A `brik64 check` or `brik64 audit` `PASS` is never a validation `PASS`. Public checks report `Checked against rules R1-R9 (v0.1). This is not a proof of correctness.`
 
-Not in BRIK64 CLI v0.1.5: hosted collaboration, paid entitlements, and hosted MCP. The check engine is hosted. Telemetry defaults to a stub transport with no endpoint configured.
+The public CLI does not offer hosted collaboration, paid entitlements, or hosted MCP. The check engine is hosted. Telemetry defaults to a stub transport with no endpoint configured.
 
 ## 1. Audit a project (validate-first)
 
@@ -50,10 +50,10 @@ This is the only project audit. It checks extracted decisions against an approve
 curl -fsSL https://dl.brik64.tech/install.sh | bash
 ```
 
-Windows: [https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1](https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1)
+Windows: [https://dl.brik64.tech/install.ps1](https://dl.brik64.tech/install.ps1)
 
 ```powershell
-irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex
+irm https://dl.brik64.tech/install.ps1 | iex
 ```
 
 Do not link or run an install script from a tag snapshot of the source tree. There is no public npm package. The installer verifies SHA-256 against `SHA256SUMS.txt`. It does not verify the Sigstore signature. `cosign verify-blob` is an optional manual step.
@@ -61,6 +61,8 @@ Do not link or run an install script from a tag snapshot of the source tree. The
 2. **Version gate.** Run `brik64 version --json`. If an older CLI is installed, use the official installer and run `brik64 update --check` to inspect release metadata, then check the version again. Continue only when `version` is `0.1.5` or newer per the release manifest and `engine.key_source` is not `none`. Otherwise stop and report those two fields. Do not invent a verdict. Official builds include a built-in pilot key for the invite-only hosted validation pilot, with per-key daily and per-minute quotas. A personal key is `BRIK64_CHECK_KEY`, requested via contact@brik64.tech. Do not promise access beyond that pilot. Never print or publish a key.
 
 3. **Read the code without modifying it.** Read the relevant source. Do not edit, stage, format, generate into, or execute it.
+
+For the technical PDF and the signed local inventory bundle in v0.1.6, see the [Logic Blueprint quickstart](references/cli-and-mcp.md#blueprint-quickstart). Use `validate --suite` for hosted verdicts; running `blueprint` alone does not verify behavior.
 
 **Required default: monomer-first analysis.** Before running the selected decisions, follow the [monomer-first audit contract](references/monomer-first-audit.md). Treat decomposition coverage separately from validation. Final conforming PCD contains only catalog monomers and approved composition. The public v0.1.5 integer syntax below is a compatibility-fixture syntax; accepting it does not make it canonical PCD.
 
@@ -128,7 +130,7 @@ curl -fsSL https://dl.brik64.tech/install.sh | bash
 Windows:
 
 ```powershell
-irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex
+irm https://dl.brik64.tech/install.ps1 | iex
 ```
 
 ```bash
