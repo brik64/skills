@@ -113,6 +113,10 @@ Only the rendered case and its expected integer are sent. A decision that fits t
 
 Verdicts when a blueprint pair exists: `PASS` exit `0` (observed equals expected), `REJECT` exit `1` (observed differs), `INCONCLUSIVE` exit `3`. Exit `4` is internal. INCONCLUSIVE is never reported as PASS.
 
+## After an audit: correct and re-verify
+
+If the user also authorizes a correction, follow the [Logic Blueprint correction cycle](references/blueprint-correction-cycle.md). Preserve the baseline, reproduce the failing case, patch only the approved scope, and verify a separately hashed Blueprint of the corrected revision. Audit-only requests stay read-only.
+
 ## 2. Install, key, and update
 
 Linux/macOS:

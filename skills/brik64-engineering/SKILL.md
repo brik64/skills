@@ -12,6 +12,8 @@ To audit a repository, follow **Audit a project (validate-first)** in `brik64` (
 
 Use the [monomer-first audit contract](../brik64/references/monomer-first-audit.md) by default. Keep unmapped operations explicit and never equate a hosted validation PASS with a verified monomer mapping.
 
+For authorized corrections after an audit, use the [shared Logic Blueprint correction cycle](../brik64/references/blueprint-correction-cycle.md). Keep the baseline report unchanged and link the re-verified revision by SHA-256.
+
 ## Engineering catalog status (`brik64-logic` `main` `af2a36be`, 2026-11-29)
 
 - **Domain counts (`engineering`):** `0 VALIDATED`, `0 DRAFT`, `0 PLANNED`, `0 total logics`.
