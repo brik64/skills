@@ -40,7 +40,7 @@ The following skill group is planned only — no folder or `SKILL.md` file exist
 - **BRIK64 Agent Skills (this repository):** [https://github.com/brik64/skills#readme](https://github.com/brik64/skills#readme)
 - **Documentation:** [https://docs.brik64.tech](https://docs.brik64.tech)
 
-Install (Linux/macOS): `curl -fsSL https://dl.brik64.tech/install.sh | bash` ([https://dl.brik64.tech/install.sh](https://dl.brik64.tech/install.sh)). Windows: `irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex` ([https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1](https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1)). Requires Node.js 24 or newer. The installer verifies SHA-256 against `SHA256SUMS.txt` and does not verify the Sigstore signature. There is no public npm package. Official builds include a built-in pilot key for the invite-only hosted pilot (per-key daily and per-minute quotas). `BRIK64_CHECK_KEY` overrides it. Personal key: contact@brik64.tech. Continue only when `brik64 version --json` shows version `0.1.5` or newer and `engine.key_source` is not `none`.
+Install (Linux/macOS): `curl -fsSL https://dl.brik64.tech/install.sh | bash` ([https://dl.brik64.tech/install.sh](https://dl.brik64.tech/install.sh)). Windows: `irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex` ([https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1](https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1)). Requires Node.js 24 or newer. The installer verifies SHA-256 against `SHA256SUMS.txt` and does not verify the Sigstore signature. There is no public npm package. Official builds include a built-in key for hosted validation (per-key daily and per-minute quotas). `BRIK64_CHECK_KEY` overrides it. Personal key: contact@brik64.tech. Continue only when `brik64 version --json` shows version `0.1.9` or newer and `engine.key_source` is not `none`.
 
 For the five skills above, the current CLI command surface is `check`, `validate`, `init`, `audit`, `blueprint`, `logic`, `mcp`, `telemetry`, `update`, `version`, and `help`. `validate` is the project-audit command. `blueprint` is local inventory. `audit` and `check` are the legacy structural diagnostic.
 
@@ -82,7 +82,7 @@ skills/
 
 ## Status
 
-Current release: **BRIK64 CLI v0.1.9**. The skills retain a **v0.1.5 or newer** compatibility floor for supported audit commands. Use JSON, Markdown and Mermaid for current Blueprints. PDF generation ended with v0.1.8.
+Current release: **BRIK64 CLI v0.1.9**. The skills retain a **v0.1.9 or newer** compatibility floor for supported audit commands. Use JSON, Markdown and Mermaid for current Blueprints. PDF generation ended with v0.1.8.
 
 See the [Logic Blueprint quickstart](skills/brik64/references/cli-and-mcp.md#blueprint-quickstart). The inventory command does not produce hosted verdicts. For those, use validate-first with prepared cases and independent expectations.
 

@@ -10,6 +10,14 @@ After operator approval, repeat with `--validate` and a fresh output directory. 
 
 ## Install, key, and update
 
+For the CLI distribution, download `SHA256SUMS.txt`, its `.sigstore.json` bundle and your archive from the same release. For v0.1.9 verify the manifest first, then compare the downloaded archive with its exact entry.
+
+```bash
+cosign verify-blob --bundle SHA256SUMS.txt.sigstore.json --certificate-oidc-issuer https://token.actions.githubusercontent.com --certificate-identity 'https://github.com/brik64/brik64/.github/workflows/sign-v019.yml@refs/heads/release/019-updates' --certificate-github-workflow-sha 911b6e810a25a3affa5287b2d08ed2b368bf5331 SHA256SUMS.txt
+```
+
+Local Blueprint integrity files are separate from release signatures.
+
 Ask for permission before installation, enabling MCP or sending any cases for validation.
 
 Linux/macOS:
