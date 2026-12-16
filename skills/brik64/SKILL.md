@@ -1,14 +1,22 @@
 ---
 name: brik64
-version: 0.1.6
-description: General BRIK64 system skill for BRIK64 CLI v0.1.6. "Audit my project with brik64.tech" and "Audita mi proyecto con brik64.tech" start Audit a project (validate-first). Also covers install, hosted check, inventory (init, blueprint), legacy diagnostic (audit), docs.brik64.tech, .pcd authoring, monomers, Polymer/EVA, the brik64-logic catalog, and the read-only brik64 mcp server.
+version: 0.1.9
+description: General BRIK64 system skill for BRIK64 CLI v0.1.9. "Audit my project with brik64.tech" and "Audita mi proyecto con brik64.tech" start Audit a project (validate-first). Also covers install, hosted check, inventory (init, blueprint), legacy diagnostic (audit), docs.brik64.tech, .pcd authoring, monomers, Polymer/EVA, the brik64-logic catalog, and the read-only brik64 mcp server.
 ---
 
-# BRIK64 General Skill (BRIK64 CLI v0.1.6)
+# BRIK64 General Skill (BRIK64 CLI v0.1.9)
 
 This is the core skill for BRIK64. Discipline skills (`brik64-science`, `brik64-code`, `brik64-finance`, `brik64-engineering`) defer to this skill for CLI, documentation, PCD, monomer, composition, validation, logic-library, and MCP fundamentals.
 
 Project-audit triggers: `Audit my project with brik64.tech` and `Audita mi proyecto con brik64.tech`. Also accept `Audit my code with brik64.tech` and `Audita mi código con brik64.tech`. Follow **Audit a project (validate-first)**. Do not start that request with `brik64 init`, `brik64 blueprint`, `brik64 audit`, or `brik64 check`.
+
+## Operator approval and Workspace
+
+Start with [the audit guide](https://brik64.tech/agents/audit.md) for “Audit my code with brik64.tech”. Check the installed version and ask before installing or upgrading the CLI and skills. Ask separately about a free [Workspace](https://workspace.brik64.tech/signup) or [sign-in](https://workspace.brik64.tech/login). The operator handles identity, passwords, OAuth and terms. Never request secrets in chat.
+
+With approval, run `brik64 login` and let the operator confirm the device. Use `brik64 account status --json` to list projects privately. `brik64 logout` revokes the session. Login does not transfer files. Confirm the repository, revision and destination before import. Ask before enabling MCP or transmitting cases to hosted validation. If declined, keep work local and report which checks remain unverified.
+
+Use `brik64 extract <root> --out <new-directory>` on a supported source profile. Inspect skipped files and compare the emitted decisions against independent expectations. For visual review use the authenticated Workspace project. Keep `eva-library.json`, the `.pcd` files, `logic.mmd` and `report.json` together. Match the source revision, case ID, expected value, PCD hash and library digest before comparing verdicts. A single circuit can have different expectations. Never merge its receipts by hash alone. WebMCP tools are optional and limited to the open project. CLI v0.1.9 produces no new PDFs.
 
 ## Scope and honesty rules
 
@@ -32,11 +40,11 @@ Only use commands listed by `brik64 help`. `--engine` and `BRIK64_ENGINE` were r
 
 Do not invent CLI commands, flags, MCP tools, monomer names, or logic IDs. If an item is not in `brik64 help` or the pinned `brik64-logic` catalog, write **DESCONOCIDO** or **PLANNED** and stop.
 
-Before `brik64 validate`, `brik64 check`, or `brik64 audit`, run `brik64 version --json`. Stop and report `version` and `engine.key_source` unless `version` is `0.1.5` or newer per the release manifest and `engine.key_source` is not `none`. Never invent or simulate a `PASS`. Only the hosted service produces verdicts. Always report the exact exit code and verdict.
+Before `brik64 validate`, `brik64 check`, or `brik64 audit`, run `brik64 version --json`. Stop and report `version` and `engine.key_source` unless `version` is `0.1.9` or newer per the release manifest and `engine.key_source` is not `none`. Never invent or simulate a `PASS`. Only the hosted service produces verdicts. Always report the exact exit code and verdict.
 
 A validation `PASS` covers only the audited cases of the translated circuit. It is not exhaustive correctness and it is not an external or regulatory endorsement. Use "validated". A `brik64 check` or `brik64 audit` `PASS` is never a validation `PASS`. Public checks report `Checked against rules R1-R9 (v0.1). This is not a proof of correctness.`
 
-The public CLI does not offer hosted collaboration, paid entitlements, or hosted MCP. The check engine is hosted. Telemetry defaults to a stub transport with no endpoint configured.
+The public CLI does not offer hosted collaboration, paid entitlements, or hosted MCP. The check engine is hosted. Telemetry is off until explicitly enabled.
 
 ## 1. Audit a project (validate-first)
 
@@ -44,25 +52,25 @@ This is the only project audit. It checks extracted decisions against an approve
 
 `brik64 blueprint` is local inventory only. `brik64 audit` and `brik64 check` are the legacy structural diagnostic (rules R1-R9). Neither replaces this report.
 
-1. **Install.** Node.js 24 or newer. Two links only. Linux and macOS: [https://dl.brik64.tech/install.sh](https://dl.brik64.tech/install.sh)
+1. **Install with approval.** Node.js 24 or newer. Two links only. Linux and macOS: [https://dl.brik64.tech/install.sh](https://dl.brik64.tech/install.sh)
 
 ```bash
 curl -fsSL https://dl.brik64.tech/install.sh | bash
 ```
 
-Windows: [https://dl.brik64.tech/install.ps1](https://dl.brik64.tech/install.ps1)
+Windows: [https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1](https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1)
 
 ```powershell
-irm https://dl.brik64.tech/install.ps1 | iex
+irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex
 ```
 
 Do not link or run an install script from a tag snapshot of the source tree. There is no public npm package. The installer verifies SHA-256 against `SHA256SUMS.txt`. It does not verify the Sigstore signature. `cosign verify-blob` is an optional manual step.
 
-2. **Version gate.** Run `brik64 version --json`. If an older CLI is installed, use the official installer and run `brik64 update --check` to inspect release metadata, then check the version again. Continue only when `version` is `0.1.5` or newer per the release manifest and `engine.key_source` is not `none`. Otherwise stop and report those two fields. Do not invent a verdict. Official builds include a built-in pilot key for the invite-only hosted validation pilot, with per-key daily and per-minute quotas. A personal key is `BRIK64_CHECK_KEY`, requested via contact@brik64.tech. Do not promise access beyond that pilot. Never print or publish a key.
+2. **Version gate.** Run `brik64 version --json`. If an older CLI is installed, use the official installer and run `brik64 update --check` to inspect release metadata, then check the version again. Continue only when `version` is `0.1.9` or newer per the release manifest and `engine.key_source` is not `none`. Otherwise stop and report those two fields. Do not invent a verdict. Official builds include a built-in key for hosted validation, with per-key daily and per-minute quotas. A personal key is `BRIK64_CHECK_KEY`, requested via contact@brik64.tech. Never print or publish a key.
 
 3. **Read the code without modifying it.** Read the relevant source. Do not edit, stage, format, generate into, or execute it.
 
-For the technical PDF and the signed local inventory bundle in v0.1.6, see the [Logic Blueprint quickstart](references/cli-and-mcp.md#blueprint-quickstart). Use `validate --suite` for hosted verdicts; running `blueprint` alone does not verify behavior.
+For technical Markdown, Mermaid and the signed local inventory bundle in v0.1.9, see the [Logic Blueprint quickstart](references/cli-and-mcp.md#blueprint-quickstart). Use `validate --suite` for hosted verdicts; running `blueprint` alone does not verify behavior.
 
 **Required default: monomer-first analysis.** Before running the selected decisions, follow the [monomer-first audit contract](references/monomer-first-audit.md). Treat decomposition coverage separately from validation. Final conforming PCD contains only catalog monomers and approved composition. The public v0.1.5 integer syntax below is a compatibility-fixture syntax; accepting it does not make it canonical PCD.
 
@@ -130,7 +138,7 @@ curl -fsSL https://dl.brik64.tech/install.sh | bash
 Windows:
 
 ```powershell
-irm https://dl.brik64.tech/install.ps1 | iex
+irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex
 ```
 
 ```bash
@@ -140,17 +148,17 @@ brik64 help
 
 Use `brik64 version --json` to check the exact installed version and key source. `brik64 version --json` reports the installed version, `engine.kind` `"hosted"`, `origin`, `engine.key_configured`, and `engine.key_source` (`env` | `config` | `builtin` | `none`). When the built-in key is active, `engine.builtin_key` reports the built-in key id.
 
-Official builds embed a built-in pilot key for the invite-only hosted pilot (per-key daily and per-minute quotas). `validate`, `check`, and `audit` use it on `https://check.brik64.tech` when `engine.key_source` is not `none`. The built-in key is sent only to that origin and is never printed. `BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, overrides it. Request a personal key at contact@brik64.tech or https://brik64.tech/contact?intent=access. Do not promise access beyond that pilot. A configured key is a Bearer token and is never printed.
+Official builds embed a built-in key for hosted validation (per-key daily and per-minute quotas). `validate`, `check`, and `audit` use it on `https://check.brik64.tech` when `engine.key_source` is not `none`. The built-in key is sent only to that origin and is never printed. `BRIK64_CHECK_KEY`, or `key_env` / `invite_key` in `.brik/check-client.json`, overrides it. Request a personal key at contact@brik64.tech or https://brik64.tech/contact?intent=access. A configured key is a Bearer token and is never printed.
 
 ```bash
 export BRIK64_CHECK_KEY=<key>
 ```
 
-Stop and report `version` and `engine.key_source` unless `version` is `0.1.5` or newer per the release manifest and `engine.key_source` is not `none`. If the built-in key is rejected, the CLI exits `2` with `CHK_KEY_INVALID`: "The built-in key was rejected. It may have been revoked." Run `brik64 update --check`, see https://brik64.tech/cli, or export `BRIK64_CHECK_KEY`. Requires Node.js 24 or newer. The installer verifies SHA-256 against `SHA256SUMS.txt` and does not verify the Sigstore signature.
+Stop and report `version` and `engine.key_source` unless `version` is `0.1.9` or newer per the release manifest and `engine.key_source` is not `none`. If the built-in key is rejected, the CLI exits `2` with `CHK_KEY_INVALID`: "The built-in key was rejected. It may have been revoked." Run `brik64 update --check`, see https://brik64.tech/cli, or export `BRIK64_CHECK_KEY`. Requires Node.js 24 or newer. The installer verifies SHA-256 against `SHA256SUMS.txt` and does not verify the Sigstore signature.
 
 Default origin is `https://check.brik64.tech`. Override with `--endpoint <url>` or `BRIK64_CHECK_ORIGIN`. An origin in `.brik/check-client.json` is used when those are unset. Loopback origins (`127.0.0.1`, `localhost`, `::1`) are for the local contract stub and may run without a key. This client does not evaluate rules and does not generate code.
 
-`brik64 update` and `brik64 self-update` check for a newer CLI release; use the official installer to install it. Flags: `--check`, `--dry-run`, `--no-update-check`, `--json`. Disable with `--no-update-check`, `BRIK64_NO_UPDATE=1`, or `update_check: false` in `config.json`. Exit codes: `0` up to date / checked / dry-run ok, `1` integrity failure, `2` usage error, `3` network/auth error, `4` internal. Today `@brik64/cli` is installed from `install.sh` / `install.ps1`. There is no public npm package. Signed release binaries are available on [GitHub](https://github.com/brik64/brik64/releases/latest). Official builds include a built-in pilot key, so `brik64 validate`, `brik64 check`, and `brik64 audit` can run on the default origin, with per-key daily and per-minute quotas. Do not promise access beyond that pilot.
+`brik64 update` and `brik64 self-update` check for a newer CLI release; use the official installer to install it. Flags: `--check`, `--dry-run`, `--no-update-check`, `--json`. Disable with `--no-update-check`, `BRIK64_NO_UPDATE=1`, or `update_check: false` in `config.json`. Exit codes: `0` up to date / checked / dry-run ok, `1` integrity failure, `2` usage error, `3` network/auth error, `4` internal. Today `@brik64/cli` is installed from `install.sh` / `install.ps1`. There is no public npm package. Signed release binaries are available on [GitHub](https://github.com/brik64/brik64/releases/latest). Official builds include a built-in key, so `brik64 validate`, `brik64 check`, and `brik64 audit` can run on the default origin, with per-key daily and per-minute quotas.
 
 Docs and source: [https://docs.brik64.tech](https://docs.brik64.tech) · [brik64/brik64](https://github.com/brik64/brik64#readme). Flag detail: [references/cli-and-mcp.md](references/cli-and-mcp.md).
 
@@ -160,7 +168,7 @@ Not a project audit. `Audita mi código con brik64.tech` and `Audit my code with
 
 `brik64 blueprint` is local inventory only. `brik64 audit` and `brik64 check` are the legacy structural diagnostic (rules R1-R9). A PASS from either is never a validation PASS, and neither replaces the validate report.
 
-1. `brik64 version --json`. Stop and report `version` and `engine.key_source` unless `version` is `0.1.5` or newer per the release manifest and `engine.key_source` is not `none`.
+1. `brik64 version --json`. Stop and report `version` and `engine.key_source` unless `version` is `0.1.9` or newer per the release manifest and `engine.key_source` is not `none`.
 2. `brik64 init` once per repo. It does not call the network. It writes `.brik/config.json`, `.brik/pcd/README.md`, and `.brik/.gitignore`, and leaves an existing `.brik/check-client.json` in place. Default `--profile` is `startup`. Default `--structure` is `modular`. Replacing an existing `.brik/config.json` requires `--force` (otherwise exit `1`).
 3. `brik64 blueprint . --mermaid --json`. Local inventory only: no network, no `BRIK64_CHECK_KEY`, no upload, no validation. Read `brik64-blueprint/operation-coverage.json` for decision candidates. `mode` is `pcd_ready` when at least one `.pcd` exists, otherwise `inspection_draft`.
 4. For a legacy structural pass over closed circuits, author a `.pcd` in `.brik/pcd/` following [references/pcd-monomers-polymers.md](references/pcd-monomers-polymers.md), or import a catalog logic with `brik64 logic search` / `brik64 logic import --dest .brik/pcd`. End every circuit with a concrete `OUTPUT (...)` statement; without it the hosted service returns REJECT `pcd_missing_output` (CLI v0.1.5). This file is not a validate suite.
