@@ -1,14 +1,22 @@
 ---
 name: brik64
-version: 0.1.6
-description: General BRIK64 system skill for BRIK64 CLI v0.1.6. "Audit my project with brik64.tech" and "Audita mi proyecto con brik64.tech" start Audit a project (validate-first). Also covers install, hosted check, inventory (init, blueprint), legacy diagnostic (audit), docs.brik64.tech, .pcd authoring, monomers, Polymer/EVA, the brik64-logic catalog, and the read-only brik64 mcp server.
+version: 0.1.9
+description: General BRIK64 system skill for BRIK64 CLI v0.1.9. "Audit my project with brik64.tech" and "Audita mi proyecto con brik64.tech" start Audit a project (validate-first). Also covers install, hosted check, inventory (init, blueprint), legacy diagnostic (audit), docs.brik64.tech, .pcd authoring, monomers, Polymer/EVA, the brik64-logic catalog, and the read-only brik64 mcp server.
 ---
 
-# BRIK64 General Skill (BRIK64 CLI v0.1.6)
+# BRIK64 General Skill (BRIK64 CLI v0.1.9)
 
 This is the core skill for BRIK64. Discipline skills (`brik64-science`, `brik64-code`, `brik64-finance`, `brik64-engineering`) defer to this skill for CLI, documentation, PCD, monomer, composition, validation, logic-library, and MCP fundamentals.
 
 Project-audit triggers: `Audit my project with brik64.tech` and `Audita mi proyecto con brik64.tech`. Also accept `Audit my code with brik64.tech` and `Audita mi código con brik64.tech`. Follow **Audit a project (validate-first)**. Do not start that request with `brik64 init`, `brik64 blueprint`, `brik64 audit`, or `brik64 check`.
+
+## Operator approval and Workspace
+
+Start with [the audit guide](https://brik64.tech/agents/audit.md) for “Audit my code with brik64.tech”. Check the installed version and ask before installing or upgrading the CLI and skills. Ask separately about a free [Workspace](https://workspace.brik64.tech/signup) or [sign-in](https://workspace.brik64.tech/login). The operator handles identity, passwords, OAuth and terms. Never request secrets in chat.
+
+With approval, run `brik64 login` and let the operator confirm the device. Use `brik64 account status --json` to list projects privately. `brik64 logout` revokes the session. Login does not transfer files. Confirm the repository, revision and destination before import. Ask before enabling MCP or transmitting cases to hosted validation. If declined, keep work local and report which checks remain unverified.
+
+Use `brik64 extract <root> --out <new-directory>` on a supported source profile. Inspect skipped files and compare the emitted decisions against independent expectations. For visual review use the authenticated Workspace project. Compare the source revision and hashes before matching results. WebMCP tools are optional and limited to the open project. CLI v0.1.9 produces no new PDFs.
 
 ## Scope and honesty rules
 
@@ -36,7 +44,7 @@ Before `brik64 validate`, `brik64 check`, or `brik64 audit`, run `brik64 version
 
 A validation `PASS` covers only the audited cases of the translated circuit. It is not exhaustive correctness and it is not an external or regulatory endorsement. Use "validated". A `brik64 check` or `brik64 audit` `PASS` is never a validation `PASS`. Public checks report `Checked against rules R1-R9 (v0.1). This is not a proof of correctness.`
 
-The public CLI does not offer hosted collaboration, paid entitlements, or hosted MCP. The check engine is hosted. Telemetry defaults to a stub transport with no endpoint configured.
+The public CLI does not offer hosted collaboration, paid entitlements, or hosted MCP. The check engine is hosted. Telemetry is off until explicitly enabled.
 
 ## 1. Audit a project (validate-first)
 
@@ -44,16 +52,16 @@ This is the only project audit. It checks extracted decisions against an approve
 
 `brik64 blueprint` is local inventory only. `brik64 audit` and `brik64 check` are the legacy structural diagnostic (rules R1-R9). Neither replaces this report.
 
-1. **Install.** Node.js 24 or newer. Two links only. Linux and macOS: [https://dl.brik64.tech/install.sh](https://dl.brik64.tech/install.sh)
+1. **Install with approval.** Node.js 24 or newer. Two links only. Linux and macOS: [https://dl.brik64.tech/install.sh](https://dl.brik64.tech/install.sh)
 
 ```bash
 curl -fsSL https://dl.brik64.tech/install.sh | bash
 ```
 
-Windows: [https://dl.brik64.tech/install.ps1](https://dl.brik64.tech/install.ps1)
+Windows: [https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1](https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1)
 
 ```powershell
-irm https://dl.brik64.tech/install.ps1 | iex
+irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex
 ```
 
 Do not link or run an install script from a tag snapshot of the source tree. There is no public npm package. The installer verifies SHA-256 against `SHA256SUMS.txt`. It does not verify the Sigstore signature. `cosign verify-blob` is an optional manual step.
@@ -62,7 +70,7 @@ Do not link or run an install script from a tag snapshot of the source tree. The
 
 3. **Read the code without modifying it.** Read the relevant source. Do not edit, stage, format, generate into, or execute it.
 
-For the technical PDF and the signed local inventory bundle in v0.1.6, see the [Logic Blueprint quickstart](references/cli-and-mcp.md#blueprint-quickstart). Use `validate --suite` for hosted verdicts; running `blueprint` alone does not verify behavior.
+For technical Markdown, Mermaid and the signed local inventory bundle in v0.1.9, see the [Logic Blueprint quickstart](references/cli-and-mcp.md#blueprint-quickstart). Use `validate --suite` for hosted verdicts; running `blueprint` alone does not verify behavior.
 
 **Required default: monomer-first analysis.** Before running the selected decisions, follow the [monomer-first audit contract](references/monomer-first-audit.md). Treat decomposition coverage separately from validation. Final conforming PCD contains only catalog monomers and approved composition. The public v0.1.5 integer syntax below is a compatibility-fixture syntax; accepting it does not make it canonical PCD.
 
@@ -130,7 +138,7 @@ curl -fsSL https://dl.brik64.tech/install.sh | bash
 Windows:
 
 ```powershell
-irm https://dl.brik64.tech/install.ps1 | iex
+irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex
 ```
 
 ```bash

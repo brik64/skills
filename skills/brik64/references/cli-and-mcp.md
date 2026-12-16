@@ -1,8 +1,10 @@
-# BRIK64 CLI reference (v0.1.6)
+# BRIK64 CLI reference (v0.1.9)
 
 Companion reference for `skills/brik64/SKILL.md`. Command lines and flags match `brik64 help`.
 
 ## Install, key, and update
+
+Ask for permission before installation, enabling MCP or sending any cases for validation.
 
 Linux/macOS:
 
@@ -13,7 +15,7 @@ curl -fsSL https://dl.brik64.tech/install.sh | bash
 Windows:
 
 ```powershell
-irm https://dl.brik64.tech/install.ps1 | iex
+irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex
 ```
 
 Requires Node.js 24 or newer. The installer verifies SHA-256 against `SHA256SUMS.txt` and does not verify the Sigstore signature. There is no public npm package. Verify with `brik64 version --json`. Continue only when `version` is `0.1.5` or newer per the release manifest and `engine.key_source` is not `none`. Official builds embed a built-in pilot key for the invite-only hosted pilot (per-key daily and per-minute quotas) on `https://check.brik64.tech`. `engine.builtin_key` reports the built-in key id. The built-in key is sent only to that origin and is never printed. `BRIK64_CHECK_KEY` (or `key_env` / `invite_key` in `.brik/check-client.json`) overrides it. Request a personal key at contact@brik64.tech (https://brik64.tech/contact?intent=access). Do not promise access beyond that pilot.
@@ -84,7 +86,7 @@ validate --suite <suite.json> [--out <dir>] [--lang en] [--root <dir>] [--json] 
 
 Hosted, same key and quotas as `check`. One case (at most 4 KiB) plus one expected integer from an approved rule. A decision that fits the grammar is a closed integer PCD. An unsupported decision (loops, floats, strings, calls, I/O) keeps that expected integer and the literal construct; the CLI returns INCONCLUSIVE `unsupported_pcd_scope` (a loop may return `invalid_pcd`). Report it under 'Unsupported (not translated)', distinct from 'No approved rule' and from REJECT. Do not rewrite it into a simplified PCD and call it validated. A translation (for example floats to integer cents) is labeled 'Unverified translation'. No expectation means INCONCLUSIVE `expected_result_required`. The CLI re-verifies each receipt (PCD SHA-256, expected value) and never upgrades a result to PASS. Procedure: **Audit a project (validate-first)** in [SKILL.md](../SKILL.md).
 
-Suite mode also renders the technical Markdown, JSON, PDF, and integrity files listed in the [quickstart](#blueprint-quickstart). It writes `BLUEPRINT.md`, `blueprint.json` (schema 2.2.0, BCP 47 `locale`), `logic-current.mmd`, `logic-proposed.mmd`, `handoff.json`, `receipts.json` and `cases/*.pcd` to `--out` (default `brik64-validation`). The v0.1.6 CLI writes Blueprint artifacts in English. Use `--lang en` for explicit export; the language of the chat can be different. Listed sources are hashed before and after (`source_unchanged`); a stale `sources[].sha256` stops the run. `--out` must not contain audited sources; a non-empty `--out` needs `--force`.
+Suite mode also renders the technical Markdown, JSON, Mermaid, and integrity files listed in the [quickstart](#blueprint-quickstart). It writes `BLUEPRINT.md`, `blueprint.json` (schema 2.2.0, BCP 47 `locale`), `logic-current.mmd`, `logic-proposed.mmd`, `handoff.json`, `receipts.json` and `cases/*.pcd` to `--out` (default `brik64-validation`). The v0.1.9 CLI writes Blueprint artifacts in English. Use `--lang en` for explicit export; the language of the chat can be different. Listed sources are hashed before and after (`source_unchanged`); a stale `sources[].sha256` stops the run. `--out` must not contain audited sources; a non-empty `--out` needs `--force`.
 
 Exit codes: `0` PASS, `1` REJECT, `2` usage/key/input, `3` INCONCLUSIVE, `4` internal, `5` transport.
 
@@ -123,13 +125,13 @@ brik64 blueprint . --out brik64-blueprint --json
 
 ### Blueprint quickstart
 
-With CLI v0.1.6, run this from the repository root:
+With CLI v0.1.9, run this from the repository root:
 
 ```bash
 brik64 blueprint . --mermaid --out brik64-blueprint
 ```
 
-Open `BRIK64-LOGIC-BLUEPRINT.pdf` for the printable layout preview or `BLUEPRINT-TECHNICAL.md` for the Markdown with embedded Mermaid. Agents can read `blueprint-technical.json`; `architecture-map.mmd` holds the standalone architecture map.
+Open `BLUEPRINT-TECHNICAL.md` for the Markdown with embedded Mermaid. Agents can read `blueprint-technical.json`; `architecture-map.mmd` holds the standalone architecture map.
 
 The directory includes `SHA256SUMS`, `SHA256SUMS.ed25519`, and `signer-public.pem`. The signature covers the package contents using a per-package key; it does not attest to an auditor's identity or to the correctness of the project's logic.
 

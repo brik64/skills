@@ -1,6 +1,6 @@
 ---
 name: brik64-code
-version: 0.1.6
+version: 0.1.9
 description: BRIK64 discipline skill for software and computer-science workflows, covering the 5 VALIDATED computer-science data-structure logics on brik64-logic main af2a36be and PLANNED catalog boundaries. Use for code, algorithms, or data-structure logic tasks with BRIK64 CLI v0.1.5.
 ---
 

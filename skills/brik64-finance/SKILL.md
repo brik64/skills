@@ -1,6 +1,6 @@
 ---
 name: brik64-finance
-version: 0.1.6
+version: 0.1.9
 description: BRIK64 discipline skill for finance, accounting, foreign exchange, interest, taxation, and wallet-accounting workflows, documenting that brik64-logic main af2a36be has 29 PLANNED finance slots and 0 implemented .pcd files as of 2026-11-29. Use for finance domain inquiries with BRIK64 CLI v0.1.5.
 ---
 

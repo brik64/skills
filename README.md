@@ -4,7 +4,7 @@
 
 # Skills for BRIK64
 
-Agent skills for BRIK64 CLI v0.1.6: one general skill (`brik64`) plus four discipline skills (`brik64-code`, `brik64-engineering`, `brik64-finance`, `brik64-science`).
+Agent skills for BRIK64 CLI v0.1.9: one general skill (`brik64`) plus four discipline skills (`brik64-code`, `brik64-engineering`, `brik64-finance`, `brik64-science`).
 
 [![docs](https://img.shields.io/badge/docs-docs.brik64.tech-1D4ED8)](https://docs.brik64.tech)
 [![license](https://img.shields.io/badge/license-Apache--2.0-1D4ED8)](LICENSE)
@@ -40,7 +40,7 @@ The following skill group is planned only — no folder or `SKILL.md` file exist
 - **BRIK64 Agent Skills (this repository):** [https://github.com/brik64/skills#readme](https://github.com/brik64/skills#readme)
 - **Documentation:** [https://docs.brik64.tech](https://docs.brik64.tech)
 
-Install (Linux/macOS): `curl -fsSL https://dl.brik64.tech/install.sh | bash` ([https://dl.brik64.tech/install.sh](https://dl.brik64.tech/install.sh)). Windows: `irm https://dl.brik64.tech/install.ps1 | iex` ([https://dl.brik64.tech/install.ps1](https://dl.brik64.tech/install.ps1)). Requires Node.js 24 or newer. The installer verifies SHA-256 against `SHA256SUMS.txt` and does not verify the Sigstore signature. There is no public npm package. Official builds include a built-in pilot key for the invite-only hosted pilot (per-key daily and per-minute quotas). `BRIK64_CHECK_KEY` overrides it. Personal key: contact@brik64.tech. Continue only when `brik64 version --json` shows version `0.1.5` or newer and `engine.key_source` is not `none`.
+Install (Linux/macOS): `curl -fsSL https://dl.brik64.tech/install.sh | bash` ([https://dl.brik64.tech/install.sh](https://dl.brik64.tech/install.sh)). Windows: `irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex` ([https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1](https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1)). Requires Node.js 24 or newer. The installer verifies SHA-256 against `SHA256SUMS.txt` and does not verify the Sigstore signature. There is no public npm package. Official builds include a built-in pilot key for the invite-only hosted pilot (per-key daily and per-minute quotas). `BRIK64_CHECK_KEY` overrides it. Personal key: contact@brik64.tech. Continue only when `brik64 version --json` shows version `0.1.5` or newer and `engine.key_source` is not `none`.
 
 For the five skills above, the current CLI command surface is `check`, `validate`, `init`, `audit`, `blueprint`, `logic`, `mcp`, `telemetry`, `update`, `version`, and `help`. `validate` is the project-audit command. `blueprint` is local inventory. `audit` and `check` are the legacy structural diagnostic.
 
@@ -70,6 +70,8 @@ skills/
 
 ## Changelog
 
+0.1.9: Workspace device login, extraction comparison and PDF retirement. See the [audit guide](https://brik64.tech/agents/audit.md).
+
 0.1.6: Technical Blueprint quickstart, canonical Windows installer, and a traceable validate, fix, and re-verify cycle.
 
 0.1.5 — signed release, validate-first project trigger, and optional source fidelity evidence. "Audita mi código con brik64.tech" runs `brik64 validate --suite` and reports the generated Logic Blueprint. `init` and `blueprint` stay inventory; `audit` and `check` stay the legacy structural diagnostic.
@@ -80,7 +82,7 @@ skills/
 
 ## Status
 
-Current release: **BRIK64 CLI v0.1.6**. The skills retain a **v0.1.5 or newer** compatibility floor for supported audit commands. The technical PDF and signed inventory files below require v0.1.6.
+Current release: **BRIK64 CLI v0.1.9**. The skills retain a **v0.1.5 or newer** compatibility floor for supported audit commands. Use JSON, Markdown and Mermaid for current Blueprints. PDF generation ended with v0.1.8.
 
 See the [Logic Blueprint quickstart](skills/brik64/references/cli-and-mcp.md#blueprint-quickstart). The inventory command does not produce hosted verdicts. For those, use validate-first with prepared cases and independent expectations.
 
