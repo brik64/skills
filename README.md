@@ -4,7 +4,9 @@
 
 # Skills for BRIK64
 
-Agent skills for BRIK64 CLI v0.1.9: one general skill (`brik64`) plus four discipline skills (`brik64-code`, `brik64-engineering`, `brik64-finance`, `brik64-science`).
+Agent skills for BRIK64 CLI v0.2.0: one general skill (`brik64`) plus four discipline skills (`brik64-code`, `brik64-engineering`, `brik64-finance`, `brik64-science`).
+
+For “Audit my code with brik64.tech”, read https://brik64.tech/agents/audit.md and compare `brik64 version --json` with https://brik64.tech/downloads/manifest.json. CLI v0.1.9 and earlier are deprecated. Ask before installing or upgrading the CLI and matching skills. Offer free Workspace signup or login for visual review. Ask separately before enabling MCP, sending cases, importing source, running repeated checks or writing files. A local review can proceed without an account.
 
 [![docs](https://img.shields.io/badge/docs-docs.brik64.tech-1D4ED8)](https://docs.brik64.tech)
 [![license](https://img.shields.io/badge/license-Apache--2.0-1D4ED8)](LICENSE)
@@ -40,7 +42,7 @@ The following skill group is planned only — no folder or `SKILL.md` file exist
 - **BRIK64 Agent Skills (this repository):** [https://github.com/brik64/skills#readme](https://github.com/brik64/skills#readme)
 - **Documentation:** [https://docs.brik64.tech](https://docs.brik64.tech)
 
-Install (Linux/macOS): `curl -fsSL https://dl.brik64.tech/install.sh | bash` ([https://dl.brik64.tech/install.sh](https://dl.brik64.tech/install.sh)). Windows: `irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex` ([https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1](https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1)). Requires Node.js 24 or newer. The installer verifies SHA-256 against `SHA256SUMS.txt` and does not verify the Sigstore signature. There is no public npm package. Official builds include a built-in key for hosted validation (per-key daily and per-minute quotas). `BRIK64_CHECK_KEY` overrides it. Personal key: contact@brik64.tech. Continue only when `brik64 version --json` shows version `0.1.9` or newer and `engine.key_source` is not `none`.
+Install (Linux/macOS): `curl -fsSL https://dl.brik64.tech/install.sh | bash` ([https://dl.brik64.tech/install.sh](https://dl.brik64.tech/install.sh)). Windows: `irm https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1 | iex` ([https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1](https://raw.githubusercontent.com/brik64/brik64/main/install/install.ps1)). Requires Node.js 24 or newer. The installer verifies SHA-256 against `SHA256SUMS.txt` and does not verify the Sigstore signature. There is no public npm package. Official builds include a built-in key for hosted validation (per-key daily and per-minute quotas). `BRIK64_CHECK_KEY` overrides it. Personal key: contact@brik64.tech. Continue only when `brik64 version --json` shows version `0.2.0` or newer and `engine.key_source` is not `none`.
 
 For the five skills above, the current CLI command surface is `check`, `validate`, `init`, `audit`, `blueprint`, `logic`, `mcp`, `telemetry`, `update`, `version`, and `help`. `validate` is the project-audit command. `blueprint` is local inventory. `audit` and `check` are the legacy structural diagnostic.
 
@@ -70,6 +72,10 @@ skills/
 
 ## Changelog
 
+0.2.0: Local Python and Rust generation, Workspace Python for supported cases, and Run Logic through MCP.
+
+### Deprecated versions (historical notes only)
+
 0.1.9: Workspace device login, extraction comparison and PDF retirement. See the [audit guide](https://brik64.tech/agents/audit.md).
 
 0.1.6: Technical Blueprint quickstart, canonical Windows installer, and a traceable validate, fix, and re-verify cycle.
@@ -82,7 +88,7 @@ skills/
 
 ## Status
 
-Current release: **BRIK64 CLI v0.1.9**. The skills retain a **v0.1.9 or newer** compatibility floor for supported audit commands. Use JSON, Markdown and Mermaid for current Blueprints. PDF generation ended with v0.1.8.
+Current release: **BRIK64 CLI v0.2.0**. Use JSON, Markdown and Mermaid. Older versions are deprecated.
 
 See the [Logic Blueprint quickstart](skills/brik64/references/cli-and-mcp.md#blueprint-quickstart). The inventory command does not produce hosted verdicts. For those, use validate-first with prepared cases and independent expectations.
 
